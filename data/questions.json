@@ -1,0 +1,1405 @@
+[
+  {
+    "kind": "question",
+    "id": "lc-1",
+    "equivalent_key": "lc-1",
+    "title": "Two Sum",
+    "url": "https://leetcode.com/problems/two-sum/",
+    "source": "LeetCode",
+    "difficulty": "easy",
+    "primary_topic": "hash-maps",
+    "topics": [
+      "hash-maps",
+      "data-structures"
+    ],
+    "skills": [
+      "algorithms",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Practice replacing repeated searches with a lookup table.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 1; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-20",
+    "equivalent_key": "lc-20",
+    "title": "Valid Parentheses",
+    "url": "https://leetcode.com/problems/valid-parentheses/",
+    "source": "LeetCode",
+    "difficulty": "easy",
+    "primary_topic": "stacks",
+    "topics": [
+      "stacks",
+      "data-structures"
+    ],
+    "skills": [
+      "algorithms",
+      "strings",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Use a stack to validate nested delimiters and handle edge cases.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 20; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-53",
+    "equivalent_key": "lc-53",
+    "title": "Maximum Subarray",
+    "url": "https://leetcode.com/problems/maximum-subarray/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "dynamic-programming",
+    "topics": [
+      "dynamic-programming",
+      "algorithms"
+    ],
+    "skills": [
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Find the best contiguous segment while tracking a running optimum.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 53; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-56",
+    "equivalent_key": "lc-56",
+    "title": "Merge Intervals",
+    "url": "https://leetcode.com/problems/merge-intervals/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "sorting",
+    "topics": [
+      "sorting",
+      "algorithms"
+    ],
+    "skills": [
+      "data-structures",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Sort ranges and combine intersecting intervals without duplicating coverage.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 56; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-146",
+    "equivalent_key": "lc-146",
+    "title": "LRU Cache",
+    "url": "https://leetcode.com/problems/lru-cache/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "caching",
+    "topics": [
+      "caching",
+      "data-structures"
+    ],
+    "skills": [
+      "hash-maps",
+      "algorithms",
+      "object-oriented",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Implement eviction by recency with bounded storage and efficient lookups.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 146; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-198",
+    "equivalent_key": "lc-198",
+    "title": "House Robber",
+    "url": "https://leetcode.com/problems/house-robber/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "dynamic-programming",
+    "topics": [
+      "dynamic-programming",
+      "algorithms"
+    ],
+    "skills": [
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Derive and implement a recurrence for choosing nonadjacent entries.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 198; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-200",
+    "equivalent_key": "lc-200",
+    "title": "Number of Islands",
+    "url": "https://leetcode.com/problems/number-of-islands/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "graphs",
+    "topics": [
+      "graphs",
+      "data-structures"
+    ],
+    "skills": [
+      "algorithms",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Count connected groups with a graph traversal over a grid.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 200; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-206",
+    "equivalent_key": "lc-206",
+    "title": "Reverse Linked List",
+    "url": "https://leetcode.com/problems/reverse-linked-list/",
+    "source": "LeetCode",
+    "difficulty": "easy",
+    "primary_topic": "memory",
+    "topics": [
+      "memory",
+      "data-structures"
+    ],
+    "skills": [
+      "algorithms",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Practice safe pointer rewiring and head updates.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 206; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-210",
+    "equivalent_key": "lc-210",
+    "title": "Course Schedule II",
+    "url": "https://leetcode.com/problems/course-schedule-ii/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "graphs",
+    "topics": [
+      "graphs",
+      "data-structures"
+    ],
+    "skills": [
+      "algorithms",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Order dependency-linked work and detect cycles that make scheduling impossible.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 210; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-347",
+    "equivalent_key": "lc-347",
+    "title": "Top K Frequent Elements",
+    "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "hash-maps",
+    "topics": [
+      "hash-maps",
+      "data-structures"
+    ],
+    "skills": [
+      "sorting",
+      "algorithms",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Count occurrences efficiently, then select the most common items.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 347; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-704",
+    "equivalent_key": "lc-704",
+    "title": "Binary Search",
+    "url": "https://leetcode.com/problems/binary-search/",
+    "source": "LeetCode",
+    "difficulty": "easy",
+    "primary_topic": "algorithms",
+    "topics": [
+      "algorithms",
+      "data-structures"
+    ],
+    "skills": [
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Practice narrowing an ordered search space while keeping the boundary conditions correct.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 704; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-190",
+    "equivalent_key": "lc-190",
+    "title": "Reverse Bits",
+    "url": "https://leetcode.com/problems/reverse-bits/",
+    "source": "LeetCode",
+    "difficulty": "easy",
+    "primary_topic": "bit-manipulation",
+    "topics": [
+      "bit-manipulation"
+    ],
+    "skills": [
+      "algorithms",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Build the reversed bit pattern with shifts and masks.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 190; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-191",
+    "equivalent_key": "lc-191",
+    "title": "Number of 1 Bits",
+    "url": "https://leetcode.com/problems/number-of-1-bits/",
+    "source": "LeetCode",
+    "difficulty": "easy",
+    "primary_topic": "bit-manipulation",
+    "topics": [
+      "bit-manipulation"
+    ],
+    "skills": [
+      "algorithms",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Count set bits using bit operations.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 191; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-1114",
+    "equivalent_key": "lc-1114",
+    "title": "Print in Order",
+    "url": "https://leetcode.com/problems/print-in-order/",
+    "source": "LeetCode",
+    "difficulty": "easy",
+    "primary_topic": "concurrency",
+    "topics": [
+      "concurrency"
+    ],
+    "skills": [
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Coordinate three calls that may start on different threads.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 1114; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-1115",
+    "equivalent_key": "lc-1115",
+    "title": "Print FooBar Alternately",
+    "url": "https://leetcode.com/problems/print-foobar-alternately/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "concurrency",
+    "topics": [
+      "concurrency"
+    ],
+    "skills": [
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Practice synchronization and turn-taking across worker threads.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 1115; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-175",
+    "equivalent_key": "lc-175",
+    "title": "Combine Two Tables",
+    "url": "https://leetcode.com/problems/combine-two-tables/",
+    "source": "LeetCode",
+    "difficulty": "easy",
+    "primary_topic": "sql-joins",
+    "topics": [
+      "sql-joins",
+      "sql"
+    ],
+    "skills": [
+      "data-modeling"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "sql"
+    ],
+    "runtimes": [],
+    "formats": [
+      "sql",
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Use an outer join while retaining rows without a matching record.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 175; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-180",
+    "equivalent_key": "lc-180",
+    "title": "Consecutive Numbers",
+    "url": "https://leetcode.com/problems/consecutive-numbers/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "sql-window-functions",
+    "topics": [
+      "sql-window-functions",
+      "sql"
+    ],
+    "skills": [
+      "analytics"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "sql"
+    ],
+    "runtimes": [],
+    "formats": [
+      "sql",
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Identify runs in an ordered table with window or neighboring-row logic.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 180; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-185",
+    "equivalent_key": "lc-185",
+    "title": "Department Top Three Salaries",
+    "url": "https://leetcode.com/problems/department-top-three-salaries/",
+    "source": "LeetCode",
+    "difficulty": "hard",
+    "primary_topic": "sql-window-functions",
+    "topics": [
+      "sql-window-functions",
+      "sql"
+    ],
+    "skills": [
+      "sql-joins",
+      "analytics"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "sql"
+    ],
+    "runtimes": [],
+    "formats": [
+      "sql",
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Compare salaries within each department and handle ties in the ranking.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 185; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-570",
+    "equivalent_key": "lc-570",
+    "title": "Managers with at Least 5 Direct Reports",
+    "url": "https://leetcode.com/problems/managers-with-at-least-5-direct-reports/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "sql-aggregation",
+    "topics": [
+      "sql-aggregation",
+      "sql"
+    ],
+    "skills": [
+      "sql-joins",
+      "analytics"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "sql"
+    ],
+    "runtimes": [],
+    "formats": [
+      "sql",
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Group reporting relationships and filter the aggregate counts.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 570; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-197",
+    "equivalent_key": "lc-197",
+    "title": "Rising Temperature",
+    "url": "https://leetcode.com/problems/rising-temperature/",
+    "source": "LeetCode",
+    "difficulty": "easy",
+    "primary_topic": "sql-joins",
+    "topics": [
+      "sql-joins",
+      "sql"
+    ],
+    "skills": [
+      "analytics"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "sql"
+    ],
+    "runtimes": [],
+    "formats": [
+      "sql",
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Compare rows that are one calendar day apart and handle missing dates.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 197; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-2627",
+    "equivalent_key": "lc-2627",
+    "title": "Debounce",
+    "url": "https://leetcode.com/problems/debounce/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "asynchronous",
+    "topics": [
+      "asynchronous",
+      "frontend"
+    ],
+    "skills": [
+      "programming"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "browser"
+    ],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Reschedule work as rapid input events arrive and test timer behavior.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 2627; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-2721",
+    "equivalent_key": "lc-2721",
+    "title": "Execute Asynchronous Functions in Parallel",
+    "url": "https://leetcode.com/problems/execute-asynchronous-functions-in-parallel/",
+    "source": "LeetCode",
+    "difficulty": "medium",
+    "primary_topic": "asynchronous",
+    "topics": [
+      "asynchronous"
+    ],
+    "skills": [
+      "programming"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Coordinate multiple promise-returning jobs and preserve the result order.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 2721; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "lc-2637",
+    "equivalent_key": "lc-2637",
+    "title": "Promise Time Limit",
+    "url": "https://leetcode.com/problems/promise-time-limit/",
+    "source": "LeetCode",
+    "difficulty": "easy",
+    "primary_topic": "asynchronous",
+    "topics": [
+      "asynchronous"
+    ],
+    "skills": [
+      "programming"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Wrap an asynchronous call with a deadline and reject when it expires.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "LeetCode public problem 2637; title and URL curated by hand. Tags and summary by Interview Practice."
+  },
+  {
+    "kind": "question",
+    "id": "api-idempotency",
+    "equivalent_key": "api-idempotency",
+    "title": "Implement Idempotent API Writes",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "apis",
+    "topics": [
+      "apis",
+      "backend",
+      "transactions"
+    ],
+    "skills": [
+      "programming",
+      "testing"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Implement a create-order handler that accepts an idempotency key. Replay the original result for a completed key, reject the same key with a different payload, and test what happens when two callers submit the same key at once.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "api-pagination",
+    "equivalent_key": "api-pagination",
+    "title": "Build a Cursor-Paginated Endpoint",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "backend",
+    "topics": [
+      "backend",
+      "apis"
+    ],
+    "skills": [
+      "programming",
+      "data-modeling"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Implement an endpoint returning a stable page of events sorted by creation time and ID. Return an opaque continuation cursor. Demonstrate that events sharing a timestamp appear exactly once across pages.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "async-rate-limiter",
+    "equivalent_key": "async-rate-limiter",
+    "title": "Implement a Concurrent Rate Limiter",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "hard",
+    "primary_topic": "distributed-systems",
+    "topics": [
+      "distributed-systems",
+      "backend",
+      "concurrency"
+    ],
+    "skills": [
+      "system-design",
+      "apis",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "take-home",
+      "system-design"
+    ],
+    "summary": null,
+    "question_text": "Implement a thread-safe token bucket for each client. Inject a clock for deterministic tests, and explain how you would coordinate limits across multiple servers.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "pipeline-validate",
+    "equivalent_key": "pipeline-validate",
+    "title": "Validate and Deduplicate an Event Feed",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "data-validation",
+    "topics": [
+      "data-validation",
+      "data-pipelines"
+    ],
+    "skills": [
+      "programming",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "python"
+    ],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Read JSON Lines records with event_id and timestamp fields. Return one valid record per ID, retaining the latest timestamp, and emit malformed lines with rejection reasons. Write tests for duplicates, invalid timestamps, and empty input.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "pipeline-retry",
+    "equivalent_key": "pipeline-retry",
+    "title": "Resume a Failed Batch Import",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "hard",
+    "primary_topic": "data-pipelines",
+    "topics": [
+      "data-pipelines",
+      "transactions"
+    ],
+    "skills": [
+      "backend",
+      "programming",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "python"
+    ],
+    "runtimes": [],
+    "formats": [
+      "take-home",
+      "live-coding",
+      "system-design"
+    ],
+    "summary": null,
+    "question_text": "Implement a job that reads a stream in batches, writes each batch, and saves a checkpoint. Simulate a crash after a write and design the restart so rerunning a batch cannot create duplicate output.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "sql-retention",
+    "equivalent_key": "sql-retention",
+    "title": "Calculate Weekly Customer Retention",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "analytics",
+    "topics": [
+      "analytics",
+      "sql",
+      "sql-aggregation"
+    ],
+    "skills": [
+      "sql-joins",
+      "sql-window-functions"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "sql"
+    ],
+    "runtimes": [],
+    "formats": [
+      "sql",
+      "take-home",
+      "live-coding"
+    ],
+    "summary": null,
+    "question_text": "Given events(user_id, occurred_at), write a query that assigns each user to their first active ISO week and reports the number of distinct active users per cohort in the following four weeks. Include weeks with zero activity.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "ui-react-multiselect",
+    "equivalent_key": "ui-react-multiselect",
+    "title": "Build an Accessible React Multi-Select",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "react",
+    "topics": [
+      "react",
+      "accessibility",
+      "frontend"
+    ],
+    "skills": [
+      "dom",
+      "css",
+      "programming"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "react",
+      "browser"
+    ],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Build a searchable multi-select that remains usable with the keyboard. Implement selection, removal, Escape to close, and focus restoration. Add a test that uses keyboard events to verify the complete interaction.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "ui-stale-results",
+    "equivalent_key": "ui-stale-results",
+    "title": "Prevent Stale Search Results in React",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "react",
+    "topics": [
+      "react",
+      "frontend",
+      "asynchronous"
+    ],
+    "skills": [
+      "apis",
+      "testing",
+      "programming"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "react",
+      "browser"
+    ],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Build a search component that shows loading, empty, result, and error states. Ensure an older response cannot overwrite a newer query. Test with requests deliberately resolved in reverse order.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "ui-delegation",
+    "equivalent_key": "ui-delegation",
+    "title": "Implement Delegated List Interactions",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "easy",
+    "primary_topic": "dom",
+    "topics": [
+      "dom",
+      "frontend"
+    ],
+    "skills": [
+      "accessibility",
+      "programming"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "browser"
+    ],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Add and remove tasks in a dynamically generated list. Use one delegated listener, support activation from within nested controls, and return focus to a sensible place when a task is removed.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "ui-responsive-grid",
+    "equivalent_key": "ui-responsive-grid",
+    "title": "Build a Responsive Results Grid",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "css",
+    "topics": [
+      "css",
+      "frontend",
+      "accessibility"
+    ],
+    "skills": [
+      "dom"
+    ],
+    "language_scope": "specific",
+    "languages": [],
+    "runtimes": [
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Build a filterable card grid that switches between one and several columns. Keep tab order consistent, avoid overflow with long titles, and add a visible focus treatment.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "qa-playwright-cart",
+    "equivalent_key": "qa-playwright-cart",
+    "title": "Test Checkout Retries with Playwright",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "browser-testing",
+    "topics": [
+      "browser-testing",
+      "test-automation",
+      "testing"
+    ],
+    "skills": [
+      "debugging",
+      "transactions"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "typescript",
+      "javascript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home",
+      "live-coding"
+    ],
+    "summary": null,
+    "question_text": "Write Playwright tests for a cart whose first checkout request times out and whose second attempt succeeds. Stub both responses, verify a single order appears, and assert the messages users see while retrying.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "qa-playwright-race",
+    "equivalent_key": "qa-playwright-race",
+    "title": "Fix a Flaky Cross-Browser Search Test",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "hard",
+    "primary_topic": "debugging",
+    "topics": [
+      "debugging",
+      "browser-testing",
+      "testing"
+    ],
+    "skills": [
+      "test-automation",
+      "asynchronous"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "typescript",
+      "javascript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "debugging",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Replace a fixed-delay Playwright assertion with deterministic synchronization. Stub two search requests to return out of order and add assertions that pass in Chromium and Firefox.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "qa-test-matrix",
+    "equivalent_key": "qa-test-matrix",
+    "title": "Parametrize Boundary Cases for an API",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "easy",
+    "primary_topic": "unit-testing",
+    "topics": [
+      "unit-testing",
+      "testing",
+      "test-automation"
+    ],
+    "skills": [
+      "apis",
+      "debugging"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Given a function that accepts date ranges no longer than 90 days, write table-driven tests for an empty range, reversed dates, the 90-day limit, malformed dates, and leap day. Use a fake clock for any date-relative cases.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "qa-ci-failures",
+    "equivalent_key": "qa-ci-failures",
+    "title": "Group Failure Logs by Root Error",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "test-automation",
+    "topics": [
+      "test-automation",
+      "testing",
+      "debugging"
+    ],
+    "skills": [
+      "strings",
+      "data-validation"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "python"
+    ],
+    "runtimes": [],
+    "formats": [
+      "debugging",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Write a CLI that reads test output and groups failures by normalized error signature. Keep the failing test names, handle partial output, and return a nonzero exit code when any test fails.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "systems-ring-buffer",
+    "equivalent_key": "systems-ring-buffer",
+    "title": "Implement a Fixed-Size Ring Buffer",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "memory",
+    "topics": [
+      "memory",
+      "embedded"
+    ],
+    "skills": [
+      "data-structures",
+      "programming",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "c",
+      "c++"
+    ],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Implement push and pop over a fixed-size array. Define empty and full behavior, forbid dynamic allocation after initialization, and test wraparound plus a producer burst.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "systems-decode-packet",
+    "equivalent_key": "systems-decode-packet",
+    "title": "Decode a Binary Sensor Frame",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "embedded",
+    "topics": [
+      "embedded",
+      "bit-manipulation",
+      "memory"
+    ],
+    "skills": [
+      "data-validation",
+      "programming"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "c",
+      "c++",
+      "rust"
+    ],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Decode a binary frame with a little-endian length, a packed flag byte, and a signed sample. Reject truncated or oversized frames, and test decoding on unaligned input.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "systems-queue",
+    "equivalent_key": "systems-queue",
+    "title": "Implement a Bounded Worker Queue",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "hard",
+    "primary_topic": "concurrency",
+    "topics": [
+      "concurrency",
+      "memory"
+    ],
+    "skills": [
+      "embedded",
+      "programming",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "c++",
+      "rust"
+    ],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Implement a bounded blocking queue with producer and consumer threads. Handle spurious wakeups and shutdown, then write a deterministic test proving no task is lost.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "systems-log-tool",
+    "equivalent_key": "systems-log-tool",
+    "title": "Build a Streaming Log Tally",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "linux",
+    "topics": [
+      "linux",
+      "debugging"
+    ],
+    "skills": [
+      "strings",
+      "programming",
+      "performance"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Write a command-line program that reads service logs on standard input and prints the number of distinct failures per service. Use bounded memory for irrelevant lines and handle input split across read boundaries.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "fundamentals-rolling-counter",
+    "equivalent_key": "fundamentals-rolling-counter",
+    "title": "Implement a Rolling Event Counter",
+    "url": null,
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "data-structures",
+    "topics": [
+      "data-structures",
+      "programming"
+    ],
+    "skills": [
+      "algorithms",
+      "testing"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "summary": null,
+    "question_text": "Count events in a sliding time window without rescanning every record. Specify how you handle multiple events at the same timestamp and test the exact expiry boundary.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice",
+    "provenance": "Original exercise written for Interview Practice on 2026-12-08."
+  },
+  {
+    "kind": "question",
+    "id": "exercism-python-inventory",
+    "equivalent_key": "exercism-python-inventory",
+    "title": "Inventory Management",
+    "url": "https://github.com/exercism/python/blob/bfad7ef55e18c905eab2777eb1022cde4317ba10/exercises/concept/inventory-management/.docs/instructions.md",
+    "source": "Exercism Python",
+    "difficulty": "easy",
+    "primary_topic": "programming",
+    "topics": [
+      "programming",
+      "hash-maps"
+    ],
+    "skills": [
+      "data-structures"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "python"
+    ],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Use Python dictionaries to manage stock quantities.",
+    "question_text": "The inventory should be organized by the item name and it should keep track of the number of items available.",
+    "license": "MIT. Full notice in docs/EXERCISM-LICENSE.txt.",
+    "attribution": "Copyright (c) 2021 Exercism. Excerpt from Inventory Management.",
+    "provenance": "Exercism Python track, concept/inventory-management instructions, pinned revision bfad7ef. The excerpt is licensed MIT; tags and difficulty are curated."
+  },
+  {
+    "kind": "question",
+    "id": "amazon-review-suggestions",
+    "equivalent_key": "amazon-review-suggestions",
+    "title": "Amazon Customer Reviews Search Suggestions",
+    "url": "https://www.youtube.com/watch?v=CuAXhBZ9uAg&t=32s",
+    "source": "Amazon SDE II Interview Prep",
+    "difficulty": "medium",
+    "primary_topic": "strings",
+    "topics": [
+      "strings",
+      "data-structures"
+    ],
+    "skills": [
+      "sorting",
+      "algorithms",
+      "programming"
+    ],
+    "language_scope": "neutral",
+    "languages": [],
+    "runtimes": [],
+    "formats": [
+      "live-coding",
+      "assessment"
+    ],
+    "summary": "Implement prefix-based suggestions from a product review vocabulary.",
+    "question_text": null,
+    "license": null,
+    "attribution": null,
+    "provenance": "Employer-published SDE II preparation video. Original summary; see video for the actual sample."
+  }
+]

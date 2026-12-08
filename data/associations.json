@@ -1,0 +1,72 @@
+[
+  {
+    "kind": "association",
+    "id": "amazon-prep-review-suggestions",
+    "question_id": "amazon-review-suggestions",
+    "employer": "Amazon",
+    "evidence_type": "employer-published",
+    "source_url": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-engineer-ii",
+    "report_date": null,
+    "notes": "Amazon presents this walkthrough as an SDE II sample exercise."
+  },
+  {
+    "kind": "association",
+    "id": "amazon-mar26-lru",
+    "question_id": "lc-146",
+    "employer": "Amazon",
+    "evidence_type": "candidate-reported",
+    "source_url": "https://leetcode.com/discuss/post/7621408/amazon-sde-1-interview-experience-2026-b-6n61/",
+    "report_date": "2026-03-03",
+    "notes": "An anonymous SDE I candidate named LRU Cache and described using a map with a doubly linked list."
+  },
+  {
+    "kind": "association",
+    "id": "amazon-sep26-lru",
+    "question_id": "lc-146",
+    "employer": "Amazon",
+    "evidence_type": "candidate-reported",
+    "source_url": "https://leetcode.com/discuss/post/8536211/amazon-full-loop-sde-2-reject-by-anonymo-19vv/",
+    "report_date": "2026-09-23",
+    "notes": "An anonymous SDE II candidate named this exercise in their account of round two."
+  },
+  {
+    "kind": "association",
+    "id": "amazon-mar26-house-robber",
+    "question_id": "lc-198",
+    "employer": "Amazon",
+    "evidence_type": "candidate-reported",
+    "source_url": "https://leetcode.com/discuss/post/7621408/amazon-sde-1-interview-experience-2026-b-6n61/",
+    "report_date": "2026-03-03",
+    "notes": "An anonymous SDE I candidate named this exercise and described discussing memoization."
+  },
+  {
+    "kind": "association",
+    "id": "amazon-mar26-course-schedule",
+    "question_id": "lc-210",
+    "employer": "Amazon",
+    "evidence_type": "candidate-reported",
+    "source_url": "https://leetcode.com/discuss/post/7621408/amazon-sde-1-interview-experience-2026-b-6n61/",
+    "report_date": "2026-03-03",
+    "notes": "An anonymous SDE I candidate named Course Schedule II in their account of the second round."
+  },
+  {
+    "kind": "association",
+    "id": "microsoft-may26-lru-ttl",
+    "question_id": "lc-146",
+    "employer": "Microsoft",
+    "evidence_type": "candidate-reported",
+    "source_url": "https://leetcode.com/discuss/post/8300781/",
+    "report_date": "2026-05-29",
+    "notes": "An anonymous senior engineering candidate reported an LRU variant with expiration and a concurrency follow-up."
+  },
+  {
+    "kind": "association",
+    "id": "microsoft-arrays-topic",
+    "question_id": "lc-1",
+    "employer": "Microsoft",
+    "evidence_type": "inferred",
+    "source_url": "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing.html",
+    "report_date": null,
+    "notes": "Microsoft lists arrays and hash maps as prep topics. The link between that guidance and this exercise is an inference."
+  }
+]
