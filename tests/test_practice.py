@@ -55,6 +55,14 @@ class CatalogTest(unittest.TestCase):
         self.assertTrue({"sql", "python"} <= languages)
         self.assertEqual(len(result["questions"]), len({q["id"] for q in result["questions"]}))
 
+    def test_backend_sql_prefers_query_skills_over_generic_sql_programming(self):
+        description = "Role: Backend Engineer\nRequirements:\n- Strong Python and SQL skills.\n- API experience."
+        result = cli.search(self.db, options(text=description))
+        self.assertNotIn("sql-joins", result["posting"]["required"])
+        self.assertIn("sql-joins", result["posting"]["inferred_topics"])
+        first_sql = next(item for item in result["questions"] if "sql" in item["languages"])
+        self.assertTrue({"sql-joins", "sql-aggregation"}.intersection(first_sql["topics"]))
+
     def test_weak_employer_association_does_not_override_direct_skill(self):
         baseline = cli.search(self.db, options(text=SYSTEMS, employer="Amazon"))
         inserted = catalog.batch(self.db, [{
@@ -114,6 +122,37 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(catalog.revision(self.db), current)
         self.assertEqual(catalog.linked_id(self.db, "lru-alternate"), "lc-146")
 
+    def test_expanded_seed_is_unique_and_can_be_listed_by_source_and_tag(self):
+        questions = catalog.list_questions(self.db)
+        self.assertGreaterEqual(len(questions), 300)
+        self.assertEqual(len(questions), len({item["equivalent_key"] for item in questions}))
+        linked = [item["url"] for item in questions if item["url"]]
+        self.assertEqual(len(linked), len(set(linked)))
+        self.assertFalse(catalog.status(self.db)["seed_conflicts"])
+        leetcode_sql = catalog.list_questions(self.db, source="leetcode", tag="SQL")
+        self.assertGreaterEqual(len(leetcode_sql), 25)
+        for item in leetcode_sql:
+            self.assertEqual(item["source"], "LeetCode")
+            self.assertIn("sql", catalog.tags(item))
+            self.assertIsNone(item["question_text"])
+
+    def test_starter_catalog_upgrade_keeps_manual_conflicts_and_installs_new_rows(self):
+        db = catalog.connect(Path(self.directory.name) / "first-release.sqlite3")
+        self.addCleanup(db.close)
+        with patch.dict(catalog.SEED_BATCHES, {"seed_1": catalog.SEED_BATCHES["seed_1"]}, clear=True):
+            catalog.bootstrap(db)
+        old_count = len(catalog.list_questions(db))
+        item = {**self.seed("lc-26"), "kind": "question", "summary": "My note about this exercise."}
+        self.assertTrue(catalog.batch(db, [item], origin="manual")["applied"])
+        catalog.bootstrap(db)
+        upgraded = catalog.status(db)
+        self.assertGreater(upgraded["questions"], old_count)
+        self.assertEqual([item["id"] for item in upgraded["seed_conflicts"]], ["lc-26"])
+        record = next(question for question in catalog.list_questions(db) if question["id"] == "lc-26")
+        self.assertEqual(record["summary"], item["summary"])
+        catalog.bootstrap(db)
+        self.assertEqual(catalog.status(db), upgraded)
+
     def test_curated_edits_and_conflict_rollback(self):
         item = {**self.seed("lc-146"), "kind": "question", "summary": "My local edit."}
         self.assertTrue(catalog.batch(self.db, [item], update=True, origin="manual")["applied"])
@@ -140,7 +179,7 @@ class CatalogTest(unittest.TestCase):
     def test_external_link_text_and_attribution(self):
         text = "Role: Python Developer\nRequirements:\nExperience with Python and hash maps."
         result = cli.search(self.db, options(text=text))
-        exercism = next(item for item in result["questions"] if item["source"] == "Exercism Python")
+        exercism = next(item for item in result["questions"] if item["id"] == "exercism-python-inventory")
         self.assertIn("organized by the item name", exercism["question_text"])
         self.assertIn("Exercism", exercism["attribution"])
         self.assertTrue(exercism["url"].startswith("https://github.com/exercism/"))

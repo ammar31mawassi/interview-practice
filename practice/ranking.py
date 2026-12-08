@@ -51,7 +51,8 @@ def rank(db, job, today):
         if item["language_scope"] == "specific":
             if actual_languages and coding_languages and not actual_languages & coding_languages:
                 continue
-            if item_languages == {"sql"} and coding_languages and "sql" not in job_languages                     and "sql" not in format_tags and "sql" not in has["inferred_topics"]:
+            if (item_languages == {"sql"} and coding_languages and "sql" not in job_languages
+                    and "sql" not in format_tags and "sql" not in has["inferred_topics"]):
                 continue
         matches = {layer: sorted(available & skills) for layer, available in has.items()}
         direct, preferred, mentioned, inferred = (set(matches[layer]) for layer in has)
@@ -63,21 +64,25 @@ def rank(db, job, today):
         primary = item["primary_topic"]
         # Exact specialized matches should win over a generic requirement or language match.
         specialized = direct - item_languages - GENERIC
-        primary_match = primary in direct or primary in format_tags
-        inferred_role_fit = bool((inferred | mentioned) & set(item["topics"]) - GENERIC)
+        primary_match = primary in specialized or primary in format_tags
+        related_topics = set(item["topics"]) - GENERIC - item_languages
+        inferred_role_fit = bool((inferred | mentioned) & related_topics)
         if direct or feature_formats:
-            tier = 4 if primary_match or specialized or feature_formats or ("sql" in direct and item_languages == {"sql"}) else 3
+            sql_match = "sql" in direct and item_languages == {"sql"}
+            tier = 4 if specialized or feature_formats or sql_match else 3
         elif mentioned or preferred:
             tier = 2
         else:
             tier = 1
-        if tier == 1 and item["language_scope"] == "specific" and actual_languages and not language_fit                 and not inferred_role_fit and not format_match:
+        if (tier == 1 and item["language_scope"] == "specific" and actual_languages and not language_fit
+                and not inferred_role_fit and not format_match):
             continue
         evidence, company_bonus = report_details(reports.get(item["id"], []), employer, today)
         role_strength = (
             8 * min(len(specialized), 3) + 6 * primary_match + 4 * min(len(direct - specialized), 2)
             + 5 * bool(format_match) + 3 * min(len(mentioned - direct - preferred), 2)
-            + 3 * inferred_role_fit + 5 * bool(language_fit & has["required"])
+            + 3 * inferred_role_fit + 4 * (primary in inferred and primary in related_topics)
+            + 5 * bool(language_fit & has["required"])
         )
         difficulty = 2 if item["difficulty"] == target else int(item["difficulty"] != "unknown")
         tie = min(len(preferred - direct), 2) * 2 + 2 * bool(language_fit) + difficulty

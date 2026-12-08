@@ -15,6 +15,10 @@ from .posting import canonical, clean
 
 ROOT = Path(__file__).resolve().parents[1]
 STALE_DAYS = 540
+SEED_BATCHES = {
+    "seed_1": ("questions.json", "associations.json"),
+    "seed_2": ("leetcode-expansion.csv", "exercism-expansion.csv"),
+}
 EVIDENCE_TYPES = {
     "employer-published": "Employer-published example",
     "candidate-reported": "Candidate-reported anecdote",
@@ -304,7 +308,7 @@ def invalidate(db):
     db.execute("DELETE FROM ranking_cache")
 
 
-def import_rows(db, rows, *, update=False, preview=False, origin="batch"):
+def import_rows(db, rows, *, update=False, preview=False, origin="batch", merge_seed=False):
     changes = []
     conflicts = []
     validated = []
@@ -317,23 +321,32 @@ def import_rows(db, rows, *, update=False, preview=False, origin="batch"):
             validated.append((number, kind, normalized))
         except ValueError as error:
             conflicts.append({"row": number, "reason": str(error)})
+    if conflicts:
+        return {"preview": preview, "applied": False, "changes": changes, "conflicts": conflicts}
     changed = False
-    if not conflicts:
-        # Questions come first so a report can use an alias appearing later in the input.
-        for number, kind, item in sorted(validated, key=lambda entry: entry[1] != "question"):
-            try:
-                operation = put_question if kind == "question" else put_association
-                action = operation(db, item, update, origin)
-                changes.append({"row": number, "id": item["id"], "action": action})
-                changed |= not action.startswith("unchanged")
-            except (ValueError, sqlite3.IntegrityError) as error:
-                conflicts.append({"row": number, "id": item["id"], "reason": str(error)})
-    if not preview and not conflicts:
+    # Questions come first so a report can use an alias appearing later in the input.
+    for number, kind, item in sorted(validated, key=lambda entry: entry[1] != "question"):
+        if merge_seed:
+            db.execute("SAVEPOINT seed_row")
+        try:
+            operation = put_question if kind == "question" else put_association
+            action = operation(db, item, update, origin)
+            changes.append({"row": number, "id": item["id"], "action": action})
+            changed |= not action.startswith("unchanged")
+        except (ValueError, sqlite3.IntegrityError) as error:
+            if merge_seed:
+                db.execute("ROLLBACK TO seed_row")
+            conflicts.append({"row": number, "id": item["id"], "reason": str(error)})
+        finally:
+            if merge_seed:
+                db.execute("RELEASE seed_row")
+    applied = not preview and (merge_seed or not conflicts)
+    if applied:
         if changed:
             invalidate(db)
         if rows:
             db.execute("INSERT OR REPLACE INTO state VALUES ('last_import', ?)", (utc_now(),))
-    return {"preview": preview, "applied": not preview and not conflicts, "changes": changes, "conflicts": conflicts}
+    return {"preview": preview, "applied": applied, "changes": changes, "conflicts": conflicts}
 
 
 def load_batch(path):
@@ -355,19 +368,24 @@ def load_batch(path):
 
 
 def bootstrap(db):
-    # Seed versions are deliberately explicit so local edits survive future seed updates.
+    versions = set(SEED_BATCHES)
+    installed = {row[0] for row in db.execute("SELECT key FROM state WHERE key GLOB 'seed_[0-9]*'")}
+    if versions <= installed:
+        return
     with transaction(db):
-        if db.execute("SELECT 1 FROM state WHERE key='seed_1'").fetchone():
-            return
-        aliases = json.loads((ROOT / "data" / "employer-aliases.json").read_text(encoding="utf-8-sig"))
-        for canonical_name, names in aliases.items():
-            db.executemany("INSERT OR IGNORE INTO employer_alias VALUES (?, ?)",
-                           [(key(name), key(canonical_name)) for name in [canonical_name, *names]])
-        rows = load_batch(ROOT / "data" / "questions.json") + load_batch(ROOT / "data" / "associations.json")
-        result = import_rows(db, rows, origin="seed")
-        if result["conflicts"]:
-            raise ValueError(f"starter catalog failed validation: {result['conflicts']}")
-        db.execute("INSERT INTO state VALUES ('seed_1', 'installed')")
+        for version, files in SEED_BATCHES.items():
+            if db.execute("SELECT 1 FROM state WHERE key = ?", (version,)).fetchone():
+                continue
+            if version == "seed_1":
+                aliases = json.loads((ROOT / "data" / "employer-aliases.json").read_text(encoding="utf-8-sig"))
+                for canonical_name, names in aliases.items():
+                    db.executemany("INSERT OR IGNORE INTO employer_alias VALUES (?, ?)",
+                                   [(key(name), key(canonical_name)) for name in [canonical_name, *names]])
+            rows = [row for filename in files for row in load_batch(ROOT / "data" / filename)]
+            result = import_rows(db, rows, origin="seed", merge_seed=version != "seed_1")
+            if not result["applied"]:
+                raise ValueError(f"starter catalog failed validation: {result['conflicts']}")
+            db.execute("INSERT INTO state VALUES (?, ?)", (version, encode(result["conflicts"])))
 
 
 def batch(db, rows, *, update=False, preview=False, origin="batch"):
@@ -390,6 +408,20 @@ def candidates(db, wanted):
              SELECT question_id FROM question_tag WHERE tag IN ({placeholders}))""", parameters)]
 
 
+def list_questions(db, *, source=None, tag=None):
+    filters = []
+    params = []
+    if source:
+        filters.append("source_key = ?")
+        params.append(key(source))
+    if tag:
+        filters.append("id IN (SELECT question_id FROM question_tag WHERE tag = ?)")
+        params.append(tag.strip().lower())
+    where = " WHERE " + " AND ".join(filters) if filters else ""
+    rows = db.execute("SELECT data FROM question" + where + " ORDER BY source_key, title_key, id", params)
+    return [json.loads(row["data"]) for row in rows]
+
+
 def associations_for(db, question_ids):
     if not question_ids:
         return {}
@@ -408,6 +440,10 @@ def status(db):
     questions = [json.loads(row["data"]) for row in db.execute("SELECT data FROM question")]
     reports = [json.loads(row["data"]) for row in db.execute("SELECT data FROM association")]
     expiry = (datetime.now(timezone.utc).date() - timedelta(days=STALE_DAYS)).isoformat()
+    seed_conflicts = []
+    for row in db.execute("SELECT value FROM state WHERE key GLOB 'seed_[0-9]*' ORDER BY key"):
+        if row["value"] != "installed":  # The first release stored this marker instead of JSON.
+            seed_conflicts.extend(json.loads(row["value"]))
     return {
         "questions": len(questions), "by_source": counts(item["source"] for item in questions),
         "by_primary_topic": counts(item["primary_topic"] for item in questions),
@@ -418,6 +454,7 @@ def status(db):
         "stale_associations": [item["id"] for item in reports if item["report_date"] and item["report_date"] < expiry],
         "undated_associations": [item["id"] for item in reports if not item["report_date"]],
         "last_successful_import": last["value"] if last else None, "catalog_revision": revision(db),
+        "seed_conflicts": seed_conflicts,
     }
 
 

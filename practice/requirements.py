@@ -24,16 +24,25 @@ LANGUAGES = {
     "perl": r"perl",
     "powershell": r"powershell|pwsh",
     "objective-c": r"objective[ -]c",
-    "r": r"(?-i:R)(?=\s*(?:,|/|\)|and\b|or\b|$))",
+    "r": r"(?-i:R)(?=\s*(?:[.,/)]|and\b|or\b|programming\b|$))",
 }
 
 SKILLS = {
     "algorithms": r"algorithms?|algorithmic|big[- ]o|complexity analysis",
     "data-structures": r"data structures?|computer science fundamentals",
+    "arrays": r"arrays?|vectors? of (?:values|numbers|integers)",
+    "binary-search": r"binary search(?! trees?)",
+    "linked-lists": r"linked[- ]lists?",
+    "heaps": r"priority queues?|binary heaps?|min[- ]heaps?|max[- ]heaps?",
+    "queues": r"queue data structures?|(?:fifo|blocking|bounded) queues?",
+    "stacks": r"stack data structures?|(?:monotonic|lifo) stacks?",
+    "backtracking": r"backtracking|backtracking search",
+    "sliding-window": r"sliding windows?",
+    "greedy": r"greedy algorithms?|greedy approaches?",
     "hash-maps": r"hash\s?(?:maps?|tables?|sets?)",
     "strings": r"string (?:processing|manipulation|parsing)",
     "graphs": r"graphs?|graph traversal|dependency graphs?|topological",
-    "trees": r"binary trees?|tree traversal|tries",
+    "trees": r"binary (?:search )?trees?|tree traversal|tries|prefix trees?",
     "sorting": r"sorting|sort algorithms?",
     "dynamic-programming": r"dynamic programming|memoization",
     "object-oriented": r"object[- ]oriented|oop|ood",
@@ -99,7 +108,7 @@ REQUIRED = re.compile(r"^(?:(?:minimum|basic|required|essential|core|key|technic
                       r"what makes you a great fit|what you bring to the table|about you|"
                       r"who (?:you are|you'll be)|your profile|our ideal candidate|"
                       r"to be successful in this role|you should have|what we require|דרישות(?: התפקיד)?)(?:\s+for this role)?$", re.I)
-PREFERRED = re.compile(r"\b(?:preferred|desirable|nice[- ]to[- ]have|bonus|a plus|optional|advantage|יתרון)\b", re.I)
+PREFERRED = re.compile(r"\b(?:preferred|preferably|ideally|desirable|nice[- ]to[- ]have|bonus|a plus|optional|advantage|יתרון)\b", re.I)
 PREFERRED_HEADING = re.compile(r"^(?:preferred|desired|desirable|nice[- ]to[- ]have|bonus(?: points)?|optional|"
                                r"additional|great to have|יתרונות?)(?:\s+(?:qualifications?|requirements?|skills|experience|attributes|for))?$", re.I)
 RESET = re.compile(r"^(?:(?:key |job |your |role )?responsibilities|benefits|about (?:us|the team|the role)|"
@@ -133,7 +142,8 @@ def add_evidence(mapping, label, line):
 def analyze(listing, employer_override=None, title_override=None):
     lines = []
     for line in clean(listing.description).splitlines():
-        lines.extend(part.strip(" -\t*–") for part in re.split(r"\s*[•▪●]\s*", line) if part.strip())
+        parts = re.split(r"\s*[•▪●]\s*|[,;]\s+(?=(?:ideally|preferably)\b)", line, flags=re.I)
+        lines.extend(part.strip(" -\t*–") for part in parts if part.strip())
     title = clean(title_override or listing.title).strip()
     employer = clean(employer_override or listing.employer).strip()
     if not title:
@@ -206,6 +216,8 @@ def analyze(listing, employer_override=None, title_override=None):
     for tag in lookup(LANGUAGES, title) + lookup(SKILLS, title):
         add_evidence(mentioned, tag, title)
     inferred = {tag for pattern, tags in ROLE_TOPICS.items() if re.search(pattern, title, re.I) for tag in tags}
+    if "sql" in required and re.search(r"back[ -]?end|data|analytics", title, re.I):
+        inferred.update({"sql-joins", "sql-aggregation"})
     if lookup(LANGUAGES, title) or (required.keys() | preferred.keys() | mentioned.keys()) & LANGUAGES.keys():
         inferred.add("programming")
     if "react" in required or "react" in mentioned:

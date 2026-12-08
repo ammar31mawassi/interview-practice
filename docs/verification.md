@@ -1,6 +1,14 @@
 # Verification
 
-Checked on December 8, 2026 from `C:\Users\ammar\OneDrive\Desktop\AmmarBots`, outside the checkout, using the installed PowerShell command. All 17 offline tests passed.
+Checked on December 8, 2026 from `C:\Users\ammar\OneDrive\Desktop\AmmarBots`, outside the checkout, using the installed PowerShell command.
+
+## Expanded catalog
+
+The installed upgrade returned 329 unique question IDs. Filtering the local list returned 150 LeetCode records, including 31 tagged SQL, and the unfiltered list included 159 Exercism records. The offline suite verifies unique URLs and equivalence keys, absence of LeetCode statements, and preservation of local edits during upgrades. Each new Exercism exercise directory was matched to its upstream track configuration and pinned Git tree. Representative new LeetCode links were checked against their public problem pages. [Capital Gain/Loss](https://leetcode.com/problems/capital-gainloss/), [Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o1/), [Cache With Time Limit](https://leetcode.com/problems/cache-with-time-limit/), [Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/).
+
+Rechecked live Greenhouse backend, frontend, data, and systems postings plus the Ashby QA posting after installing the expansion. All five repeat calls hit the ranking cache. The updated Savant Bio shortlist contains two Python pipeline exercises, Combine Two Tables, the [Exercism Python REST API exercise](https://github.com/exercism/python/tree/9cdb9ea4b19ab2124a3b78b473eb356173d2a3d9/exercises/practice/rest-api), and the cursor-pagination exercise. The Linqia posting returned Python REST API practice and [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) for SQL.
+
+## Original release
 
 ## Live example
 

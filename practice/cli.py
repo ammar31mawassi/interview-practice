@@ -160,6 +160,10 @@ def parse_catalog(argv):
     commands = parser.add_subparsers(dest="command", required=True)
     status = commands.add_parser("status", help="Show coverage, evidence age and last import")
     status.add_argument("--json", action="store_true")
+    listing = commands.add_parser("list", help="Browse the local questions and their links")
+    listing.add_argument("--source", help="Filter by source name, such as LeetCode or Exercism Python")
+    listing.add_argument("--tag", help="Filter by an indexed topic, skill, language, or runtime")
+    listing.add_argument("--json", action="store_true", help="Print a JSON array of catalog records")
     for command in ("validate", "import"):
         sub = commands.add_parser(command, help="Preview a batch" if command == "validate" else "Apply a validated batch")
         sub.add_argument("file", type=Path)
@@ -188,6 +192,17 @@ def parse_search(argv):
 
 
 def manage(db, args):
+    if args.command == "list":
+        questions = catalog.list_questions(db, source=args.source, tag=args.tag)
+        if args.json:
+            show_payload(questions)
+        elif questions:
+            for item in questions:
+                print(f"{item['title']} · {item['difficulty']} · {item['source']}")
+                print(f"  {item['url'] or 'No public question link.'}")
+        else:
+            print("No catalog questions match these filters.")
+        return 0
     if args.command == "status":
         result = catalog.status(db)
         if args.json:
@@ -205,6 +220,8 @@ def manage(db, args):
                 if field == "stale_associations":
                     label += f" (older than {result['stale_evidence_days']} days)"
                 print(f"  {label} · {value}")
+            for conflict in result["seed_conflicts"]:
+                print(f"  Starter catalog conflict for {conflict['id']} · {conflict['reason']}")
         return 0
     manual = args.command.startswith("add-")
     if manual:

@@ -1,6 +1,6 @@
 # Interview Practice
 
-Run `search-q "<JOB_LINK>"` in PowerShell to get up to five coding exercises for a role. The starter SQLite catalog has 44 questions across backend, frontend, systems, QA, data, SQL, and programming fundamentals. It includes 23 curated LeetCode links, 19 original prompts, an Exercism excerpt, and an Amazon prep example. Seven sourced associations cover Amazon and Microsoft.
+Run `search-q "<JOB_LINK>"` in PowerShell to get up to five coding exercises for a role. The starter SQLite catalog has 329 questions across backend, frontend, systems, QA, data, SQL, and programming fundamentals. It includes 150 curated LeetCode links, 159 Exercism exercises, 19 original prompts, and an Amazon prep example. Seven sourced associations cover Amazon and Microsoft.
 
 ## Setup
 
@@ -25,6 +25,16 @@ If access fails or the posting is incomplete, use copied text or a local UTF-8/U
 `--json` emits one object. Successful output contains `posting`, `ranking`, and `questions`. Each question carries matching requirements, formats and languages, score components, and employer evidence with report links when available. Input failures return exit code 2 with `error` and `fallback` fields when using JSON. Terminal results include public URLs when available and the prompt for original or licensed exercises.
 
 See the [live example and timings](docs/verification.md), [catalog extension guide](docs/catalog.md), and [source and licensing decisions](docs/sources.md).
+
+## Browse LeetCode questions
+
+```powershell
+search-q catalog list --source LeetCode
+search-q catalog list --source LeetCode --tag sql
+search-q catalog list --source LeetCode --json
+```
+
+These commands read the local catalog and show public question links. Open a link on LeetCode for the full prompt and judge. For adding your own links or requesting authorized bulk access, see [how to get more LeetCode questions](docs/catalog.md#add-public-leetcode-links).
 
 ## How it works
 
