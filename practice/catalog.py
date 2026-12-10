@@ -18,6 +18,7 @@ STALE_DAYS = 540
 SEED_BATCHES = {
     "seed_1": ("questions.json", "associations.json"),
     "seed_2": ("leetcode-expansion.csv", "exercism-expansion.csv"),
+    "seed_3": ("frontend-qa.json",),
 }
 EVIDENCE_TYPES = {
     "employer-published": "Employer-published example",
@@ -151,6 +152,8 @@ def question(row):
     equivalent = string(row, "equivalent_key")
     item["equivalent_key"] = identifier(equivalent) if equivalent else None
     item["url"] = link(row, "url")
+    if reference := link(row, "reference_url"):
+        item["reference_url"] = reference
     item["difficulty"] = string(row, "difficulty", "unknown").lower()
     if item["difficulty"] not in DIFFICULTIES:
         raise ValueError("difficulty must be easy, medium, hard or unknown")

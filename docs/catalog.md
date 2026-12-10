@@ -57,6 +57,13 @@ IDs are stable lowercase identifiers. `title`, `source`, `provenance`, `language
 
 An exact canonical URL or normalized title within a source can identify duplicates. Use a shared `equivalent_key` only after checking the tasks are equivalent. Duplicate IDs found through a URL or equivalence match become aliases of the existing stable ID. Equivalent mirrors cannot overwrite canonical metadata through a regular import. A reviewed `add-question --update` with the shared key can promote a LeetCode link from a newly imported alias, or you can edit the canonical ID directly. A conflicting URL and ID is rejected for review.
 
+Use `reference_url` for a tutorial, assignment, or documentation page that informed a prompt. Use `url` for the public page of the actual exercise. Multiple exercises can share a reference. To read the prompts for a specific topic in PowerShell, filter the JSON output.
+
+```powershell
+search-q catalog list --tag api-mocking --json |
+    ConvertFrom-Json | Select-Object title, question_text, reference_url | Format-List
+```
+
 ## Employer associations
 
 ```json

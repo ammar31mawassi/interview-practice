@@ -1,0 +1,562 @@
+[
+  {
+    "kind": "question",
+    "id": "fe-curried-fees",
+    "equivalent_key": "fe-curried-fees",
+    "title": "Support Direct and Curried Fee Calculations",
+    "source": "Interview Practice",
+    "difficulty": "easy",
+    "primary_topic": "closures",
+    "topics": [
+      "closures",
+      "frontend"
+    ],
+    "skills": [
+      "programming",
+      "unit-testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "browser"
+    ],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "reference_url": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/coding-questions.md",
+    "question_text": "Implement addFee(amount, fee) and addFee(amount)(fee) with one shared calculation. A zero fee and a negative discount must work with either form. Show how you distinguish an omitted argument from zero, and test reuse of a partially applied function.",
+    "provenance": "Original Interview Practice scenario informed by H5BP contributors.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by H5BP contributors."
+  },
+  {
+    "kind": "question",
+    "id": "fe-microtask-order",
+    "equivalent_key": "fe-microtask-order",
+    "title": "Explain and Test UI Notification Ordering",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "event-loop",
+    "topics": [
+      "event-loop",
+      "asynchronous",
+      "frontend"
+    ],
+    "skills": [
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "browser"
+    ],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "reference_url": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/coding-questions.md",
+    "question_text": "Build a UI notification logger that records a synchronous click event, a queueMicrotask callback, a resolved promise callback, and a zero-delay timer in that registration order. Predict the four log entries, write a test for their order, and explain how nesting a microtask changes the sequence.",
+    "provenance": "Original Interview Practice scenario informed by H5BP contributors.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by H5BP contributors."
+  },
+  {
+    "kind": "question",
+    "id": "fe-promise-chain",
+    "equivalent_key": "fe-promise-chain",
+    "title": "Repair a Promise Chain That Finishes Early",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "asynchronous",
+    "topics": [
+      "asynchronous",
+      "frontend"
+    ],
+    "skills": [
+      "debugging",
+      "apis"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "browser"
+    ],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "reference_url": "https://github.com/h5bp/Front-end-Developer-Interview-Questions/blob/main/src/questions/coding-questions.md",
+    "question_text": "A save handler calls saveDraft().then(() => publishDraft()). In a recent refactor the callback body gained braces and stopped returning publishDraft(). Write a small reproduction, repair the chain, and show that the success indicator waits for publishing and a publish failure reaches the error handler.",
+    "provenance": "Original Interview Practice scenario informed by H5BP contributors.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by H5BP contributors."
+  },
+  {
+    "kind": "question",
+    "id": "fe-lazy-image-observer",
+    "equivalent_key": "fe-lazy-image-observer",
+    "title": "Lazy-Load a Gallery with IntersectionObserver",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "dom",
+    "topics": [
+      "dom",
+      "performance",
+      "frontend"
+    ],
+    "skills": [
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/main/3-terrarium/3-intro-to-DOM-and-closures/assignment.md",
+    "question_text": "Implement a gallery that requests each image when its placeholder approaches the viewport. Keep a predictable layout, unobserve loaded items, disconnect when the gallery is removed, and provide a fallback for environments without IntersectionObserver. Test an observer firing twice for the same image.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Web Dev for Beginners.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Web Dev for Beginners."
+  },
+  {
+    "kind": "question",
+    "id": "fe-accessible-delete-dialog",
+    "equivalent_key": "fe-accessible-delete-dialog",
+    "title": "Build a Keyboard-Accessible Confirmation Dialog",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "accessibility",
+    "topics": [
+      "accessibility",
+      "dom",
+      "frontend"
+    ],
+    "skills": [
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/main/1-getting-started-lessons/3-accessibility/assignment.md",
+    "question_text": "Build a delete confirmation dialog for a task list. Give it an accessible name, place initial focus on Cancel, keep keyboard focus inside while open, handle Escape, and restore focus to the opener after cancel. When confirmed and the opener is removed, move focus to the next surviving task or the list heading.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Web Dev for Beginners.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Web Dev for Beginners."
+  },
+  {
+    "kind": "question",
+    "id": "fe-responsive-card-overflow",
+    "equivalent_key": "fe-responsive-card-overflow",
+    "title": "Debug Overflow in a Responsive Card List",
+    "source": "Interview Practice",
+    "difficulty": "easy",
+    "primary_topic": "css",
+    "topics": [
+      "css",
+      "frontend",
+      "accessibility"
+    ],
+    "skills": [
+      "debugging"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "browser"
+    ],
+    "formats": [
+      "live-coding",
+      "take-home"
+    ],
+    "reference_url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/main/3-terrarium/2-intro-to-css/assignment.md",
+    "question_text": "Build a row of cards containing a long unbroken product name, a badge, and a button. At narrow widths the label must wrap, the button must stay visible, and the page must avoid horizontal scroll. Demonstrate the fix at 320 and 960 pixels and preserve the natural keyboard order.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Web Dev for Beginners.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Web Dev for Beginners."
+  },
+  {
+    "kind": "question",
+    "id": "pw-flake-readiness",
+    "equivalent_key": "pw-flake-readiness",
+    "title": "Replace a Fixed Dashboard Wait with a Readiness Check",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "flaky-tests",
+    "topics": [
+      "flaky-tests",
+      "debugging",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/best-practices",
+    "question_text": "A test sleeps for 500 ms after choosing a report and then reads a row count. Build a minimal report page with a loading state and delayed rows. Write a Playwright test that verifies the chosen report and the expected rows using locators and retrying assertions. Show that the same test passes at both short and long response delays without increasing retries.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation."
+  },
+  {
+    "kind": "question",
+    "id": "pw-flake-shared-state",
+    "equivalent_key": "pw-flake-shared-state",
+    "title": "Fix Order-Dependent Tests with Isolated Browser State",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "test-isolation",
+    "topics": [
+      "test-isolation",
+      "flaky-tests",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "debugging",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/best-practices",
+    "question_text": "Create two Todo-style tests that both add and complete a task. Reproduce a failure caused by sharing a context or persisted storage between them. Repair the fixtures so each test starts from a known state. Demonstrate that each passes individually and together using two workers.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation."
+  },
+  {
+    "kind": "question",
+    "id": "pw-flake-countdown",
+    "equivalent_key": "pw-flake-countdown",
+    "title": "Make an Expiring Banner Test Deterministic",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "virtual-time",
+    "topics": [
+      "virtual-time",
+      "flaky-tests",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "debugging",
+      "asynchronous"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/clock",
+    "question_text": "Build a page with a resend button that stays disabled for 30 seconds. Install the Playwright clock before the application starts. Prove the button is disabled at 29 seconds and enabled at 30 seconds by advancing time, and verify it disables again when a resend succeeds.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation."
+  },
+  {
+    "kind": "question",
+    "id": "pw-flake-retry-evidence",
+    "equivalent_key": "pw-flake-retry-evidence",
+    "title": "Diagnose a Retry-Only Pass from a Playwright Trace",
+    "source": "Interview Practice",
+    "difficulty": "hard",
+    "primary_topic": "test-diagnostics",
+    "topics": [
+      "test-diagnostics",
+      "flaky-tests",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "debugging",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/test-retries",
+    "question_text": "Create a small test of a dismissible notification and reproduce a first-attempt failure by controlling when the notification is rendered. Configure one retry with tracing on the first retry or failure. Use the captured actions and the locator state to explain the failure, then repair the synchronization and show that the test passes with retries disabled.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation."
+  },
+  {
+    "kind": "question",
+    "id": "pw-mock-products",
+    "equivalent_key": "pw-mock-products",
+    "title": "Mock Product Search Success, Empty Results, and Errors",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "api-mocking",
+    "topics": [
+      "api-mocking",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "apis",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/mock",
+    "question_text": "Build a minimal product search page backed by GET /api/products?q=term. Register routes before navigation and fulfill them with results, an empty array, and a 503 in separate tests. Verify that loading is observable when a response is held, each terminal state is distinct, and the typed term appears in the intercepted request.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation."
+  },
+  {
+    "kind": "question",
+    "id": "pw-mock-save-contract",
+    "equivalent_key": "pw-mock-save-contract",
+    "title": "Assert a Save Request Against a Mock API",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "api-contract",
+    "topics": [
+      "api-contract",
+      "api-mocking",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "apis",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/mock",
+    "question_text": "Build a form that sends POST /api/preferences. Intercept the request and assert its method, content type, and parsed JSON. Fulfill it with a server-generated ID and verify the UI uses that ID. Add a 422 response with a field error and verify the input survives the failure. Assert exactly one request per submit.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation."
+  },
+  {
+    "kind": "question",
+    "id": "pw-mock-pagination",
+    "equivalent_key": "pw-mock-pagination",
+    "title": "Test Cursor Pagination with Query-Aware Route Stubs",
+    "source": "Interview Practice",
+    "difficulty": "hard",
+    "primary_topic": "pagination",
+    "topics": [
+      "pagination",
+      "api-mocking",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "apis",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/mock",
+    "question_text": "Build a Load more list. Route the initial call and the next-page URL to different JSON fixtures using the parsed cursor parameter. Capture the requests and verify the cursor is forwarded once, existing rows remain in order, and Load more disappears when nextCursor is null. Fail the test on an unexpected cursor.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation."
+  },
+  {
+    "kind": "question",
+    "id": "pw-mock-offline-recovery",
+    "equivalent_key": "pw-mock-offline-recovery",
+    "title": "Test Recovery from a Mocked Network Failure",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "network-recovery",
+    "topics": [
+      "network-recovery",
+      "api-mocking",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "apis",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/mock",
+    "question_text": "Create a read-only profile screen. Abort the first GET /api/profile at the route level and return a valid response after the user presses Retry. Assert that loading clears after the abort, an accessible retry control appears, the retry replaces the error with profile data, and unrelated requests continue normally.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation."
+  },
+  {
+    "kind": "question",
+    "id": "pw-accessible-rename",
+    "equivalent_key": "pw-accessible-rename",
+    "title": "Test Keyboard-Only Renaming of a Todo Item",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "accessibility",
+    "topics": [
+      "accessibility",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "testing",
+      "dom"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/accessibility-testing",
+    "question_text": "Use a small TodoMVC-style page with a keyboard-reachable Rename control. In Playwright, use role and name locators and keyboard input to open the editor, save with Enter, and cancel a second edit with Escape. Verify focus returns to the item and that the old name remains after cancellation.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation."
+  },
+  {
+    "kind": "question",
+    "id": "pw-mock-rate-limit",
+    "equivalent_key": "pw-mock-rate-limit",
+    "title": "Test Rate-Limit Recovery with Mocked Responses and a Fake Clock",
+    "source": "Interview Practice",
+    "difficulty": "hard",
+    "primary_topic": "api-mocking",
+    "topics": [
+      "api-mocking",
+      "virtual-time",
+      "flaky-tests",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "apis",
+      "asynchronous"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/mock",
+    "question_text": "Build a small refresh button that disables itself after an HTTP 429 and respects the Retry-After header. Route the first request to a 429 with a fixed delay and the second to a success response. Advance the Playwright clock to either side of the deadline, check the enabled state, and verify there were no early or duplicate requests.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation."
+  }
+]

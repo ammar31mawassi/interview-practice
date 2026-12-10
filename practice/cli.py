@@ -125,6 +125,8 @@ def show_result(result):
     for number, item in enumerate(result["questions"], 1):
         print(f"\n{number}. {item['title']} · {item['difficulty'].capitalize()} · {item['source']}")
         print("   " + (item["url"] or "No public question link."))
+        if item.get("reference_url"):
+            print("   Reference · " + item["reference_url"])
         print("   Tests " + words(sorted(set(item["topics"] + item["skills"]))))
         reasons = [f"{label} {words(item['matches'][field])}" for field, label in (
                    ("required", "required"), ("preferred", "preferred"), ("mentioned", "stated"),
@@ -200,6 +202,8 @@ def manage(db, args):
             for item in questions:
                 print(f"{item['title']} · {item['difficulty']} · {item['source']}")
                 print(f"  {item['url'] or 'No public question link.'}")
+                if item.get("reference_url"):
+                    print("  Reference · " + item["reference_url"])
         else:
             print("No catalog questions match these filters.")
         return 0

@@ -136,6 +136,23 @@ class CatalogTest(unittest.TestCase):
             self.assertIn("sql", catalog.tags(item))
             self.assertIsNone(item["question_text"])
 
+    def test_frontend_qa_pack_recommends_flaky_test_and_api_mocking_exercises(self):
+        description = (
+            "Role: QA Automation Engineer\nRequirements:\n"
+            "- TypeScript with Playwright for end-to-end testing.\n"
+            "- Experience debugging flaky tests and API mocking."
+        )
+        result = cli.search(self.db, options(text=description))
+        self.assertTrue({"flaky-tests", "api-mocking"} <= result["posting"]["required"].keys())
+        pack = [item for item in result["questions"] if item["id"].startswith("pw-")]
+        self.assertTrue(any(item["primary_topic"] == "flaky-tests" for item in pack))
+        self.assertTrue(any(item["primary_topic"] == "api-mocking" for item in pack))
+        for item in pack:
+            self.assertIsNone(item["url"])
+            self.assertTrue(item["reference_url"].startswith("https://playwright.dev/docs/"))
+            self.assertTrue(item["question_text"])
+        self.assertGreaterEqual(len(catalog.list_questions(self.db, tag="playwright")), 10)
+
     def test_starter_catalog_upgrade_keeps_manual_conflicts_and_installs_new_rows(self):
         db = catalog.connect(Path(self.directory.name) / "first-release.sqlite3")
         self.addCleanup(db.close)
