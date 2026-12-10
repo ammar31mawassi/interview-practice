@@ -1,0 +1,75 @@
+[
+  {
+    "kind": "question",
+    "id": "pw-mock-products",
+    "equivalent_key": "pw-mock-products",
+    "title": "Mock Product Search Success, Empty Results, and Errors",
+    "source": "Interview Practice",
+    "difficulty": "medium",
+    "primary_topic": "api-mocking",
+    "topics": [
+      "api-mocking",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "apis",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/mock",
+    "question_text": "Build a minimal product search page backed by GET /api/products?q=term. Register routes before navigation and fulfill them with results, an empty array, and a 503 in separate tests. Verify that loading is observable when a response is held, each terminal state is distinct, and the typed term appears in the intercepted request.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation.",
+    "exercise_path": "exercises/product-catalog/product-search.md"
+  },
+  {
+    "kind": "question",
+    "id": "pw-mock-pagination",
+    "equivalent_key": "pw-mock-pagination",
+    "title": "Test Cursor Pagination with Query-Aware Route Stubs",
+    "source": "Interview Practice",
+    "difficulty": "hard",
+    "primary_topic": "pagination",
+    "topics": [
+      "pagination",
+      "api-mocking",
+      "browser-testing"
+    ],
+    "skills": [
+      "test-automation",
+      "apis",
+      "testing"
+    ],
+    "language_scope": "specific",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "runtimes": [
+      "playwright",
+      "browser"
+    ],
+    "formats": [
+      "take-home"
+    ],
+    "reference_url": "https://playwright.dev/docs/mock",
+    "question_text": "Build a Load more list. Route the initial call and the next-page URL to different JSON fixtures using the parsed cursor parameter. Capture the requests and verify the cursor is forwarded once, existing rows remain in order, and Load more disappears when nextCursor is null. Fail the test on an unexpected cursor.",
+    "provenance": "Original Interview Practice scenario informed by Microsoft Playwright documentation.",
+    "license": "Original exercise",
+    "attribution": "Interview Practice. Reference material by Microsoft Playwright documentation.",
+    "exercise_path": "exercises/product-catalog/pagination.md"
+  }
+]

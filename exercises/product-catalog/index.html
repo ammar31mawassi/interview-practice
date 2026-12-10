@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product catalog practice</title>
+<h1>Product catalog</h1>
+<form id="search">
+  <label for="query">Product name</label>
+  <input id="query" type="search">
+  <button>Search</button>
+</form>
+<p id="status" role="status"></p>
+<p id="error" role="alert" hidden></p>
+<ul id="results" aria-label="Products"></ul>
+<button id="more" type="button" hidden>Load more</button>
+<button id="retry" type="button" hidden>Retry</button>
+<script type="module" src="/products.mjs"></script>
+</html>

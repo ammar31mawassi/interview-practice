@@ -19,6 +19,7 @@ SEED_BATCHES = {
     "seed_1": ("questions.json", "associations.json"),
     "seed_2": ("leetcode-expansion.csv", "exercism-expansion.csv"),
     "seed_3": ("frontend-qa.json",),
+    "seed_4": ("product-exercise-guides.json",),
 }
 EVIDENCE_TYPES = {
     "employer-published": "Employer-published example",
@@ -154,6 +155,10 @@ def question(row):
     item["url"] = link(row, "url")
     if reference := link(row, "reference_url"):
         item["reference_url"] = reference
+    if guide := string(row, "exercise_path", limit=250):
+        if not re.fullmatch(r"exercises/(?:[a-z0-9_-]+/)*[a-zA-Z0-9_-]+\.md", guide):
+            raise ValueError("exercise_path must point to a Markdown guide under exercises/")
+        item["exercise_path"] = guide
     item["difficulty"] = string(row, "difficulty", "unknown").lower()
     if item["difficulty"] not in DIFFICULTIES:
         raise ValueError("difficulty must be easy, medium, hard or unknown")
@@ -385,7 +390,8 @@ def bootstrap(db):
                     db.executemany("INSERT OR IGNORE INTO employer_alias VALUES (?, ?)",
                                    [(key(name), key(canonical_name)) for name in [canonical_name, *names]])
             rows = [row for filename in files for row in load_batch(ROOT / "data" / filename)]
-            result = import_rows(db, rows, origin="seed", merge_seed=version != "seed_1")
+            result = import_rows(db, rows, origin="seed", update=version == "seed_4",
+                                 merge_seed=version != "seed_1")
             if not result["applied"]:
                 raise ValueError(f"starter catalog failed validation: {result['conflicts']}")
             db.execute("INSERT INTO state VALUES (?, ?)", (version, encode(result["conflicts"])))

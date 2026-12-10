@@ -127,6 +127,8 @@ def show_result(result):
         print("   " + (item["url"] or "No public question link."))
         if item.get("reference_url"):
             print("   Reference · " + item["reference_url"])
+        if item.get("exercise_path"):
+            print("   Local exercise guide · " + str(catalog.ROOT / item["exercise_path"]))
         print("   Tests " + words(sorted(set(item["topics"] + item["skills"]))))
         reasons = [f"{label} {words(item['matches'][field])}" for field, label in (
                    ("required", "required"), ("preferred", "preferred"), ("mentioned", "stated"),
@@ -204,6 +206,8 @@ def manage(db, args):
                 print(f"  {item['url'] or 'No public question link.'}")
                 if item.get("reference_url"):
                     print("  Reference · " + item["reference_url"])
+                if item.get("exercise_path"):
+                    print("  Local exercise guide · " + str(catalog.ROOT / item["exercise_path"]))
         else:
             print("No catalog questions match these filters.")
         return 0

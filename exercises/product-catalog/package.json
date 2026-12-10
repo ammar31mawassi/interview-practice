@@ -1,0 +1,13 @@
+{
+  "name": "interview-practice-product-catalog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "start": "node server.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "csv-parse": "7.0.3"
+  }
+}

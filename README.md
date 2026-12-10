@@ -36,6 +36,8 @@ search-q catalog list --tag flaky-tests --json
 search-q catalog list --tag api-mocking --json
 ```
 
+The [product search and pagination lab](exercises/product-catalog/README.md) includes a local Kaggle product fixture and runnable Playwright tests for empty results, simulated outages, and retries.
+
 ## Browse LeetCode questions
 
 ```powershell
