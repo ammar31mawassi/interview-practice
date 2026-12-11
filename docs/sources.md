@@ -2,6 +2,8 @@
 
 Reviewed on December 8, 2026. The public ATS endpoints document the intended posting retrieval. Each employer still controls its listing content. This tool reads one user-requested listing, locally caches it for repeat practice, and returns short excerpts. The repository contains links, original prompts and notes, fictional fixtures, and the attributed Exercism excerpt. Live posting descriptions are kept out of Git.
 
+See the [December 10 Kaggle and GitHub source review](kaggle-github-research.md) for dataset provenance, repository licensing, and the next areas to expand.
+
 ## Posting sources
 
 | Source | Fields and coverage | Recency | Use in this project |
