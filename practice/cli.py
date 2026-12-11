@@ -137,6 +137,8 @@ def show_result(result):
             reasons.insert(0, "format " + words(item["matching_interview_formats"]))
         if item["matching_languages"]:
             reasons.append("language " + words(item["matching_languages"]))
+        if item.get("practice_language"):
+            reasons.append("practice in " + item["practice_language"])
         print("   Fits " + " | ".join(reasons))
         evidence = item["employer_evidence"]
         if not evidence:

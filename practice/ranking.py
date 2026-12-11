@@ -6,6 +6,7 @@ from .catalog import EVIDENCE_TYPES, STALE_DAYS, associations_for, candidates, e
 
 EVIDENCE_WEIGHT = {"employer-published": 4, "candidate-reported": 2, "inferred": 0, "unknown": 0}
 GENERIC = {"programming", "algorithms", "data-structures"}
+UMBRELLA_TOPICS = GENERIC | {"testing", "frontend", "backend", "sql", "browser-testing", "test-automation"}
 FORMAT_TAGS = {"sql": "sql", "system-design": "system-design", "debugging": "debugging"}
 
 
@@ -31,12 +32,22 @@ def report_details(reports, employer, today):
     return relevant, bonus
 
 
+def closely_related(item, other):
+    if item["primary_topic"] != other["primary_topic"]:
+        return False
+    first = set(item["topics"]) - UMBRELLA_TOPICS
+    second = set(other["topics"]) - UMBRELLA_TOPICS
+    shared = first & second
+    return len(shared) >= 2 and len(shared) / len(first | second) >= 0.8
+
+
 def rank(db, job, today):
     has = {layer: set(job[layer]) for layer in ("required", "preferred", "mentioned", "inferred_topics")}
     employer = employer_key(db, job["employer"])
     stated_formats = set(job["interview_formats"])
     job_languages = set(job["languages"])
     coding_languages = job_languages - {"sql"}
+    required_coding_languages = has["required"] & coding_languages
     core_languages = (has["required"] | has["mentioned"]) & job_languages
     format_tags = {FORMAT_TAGS[fmt] for fmt in stated_formats if fmt in FORMAT_TAGS}
     pool = candidates(db, set().union(*has.values(), format_tags))
@@ -56,6 +67,10 @@ def rank(db, job, today):
                 continue
         matches = {layer: sorted(available & skills) for layer, available in has.items()}
         direct, preferred, mentioned, inferred = (set(matches[layer]) for layer in has)
+        practice_language = None
+        if (item["language_scope"] == "neutral" and len(required_coding_languages) == 1
+                and direct - job_languages and "programming" in skills):
+            practice_language = next(iter(required_coding_languages))
         format_match = stated_formats & set(item["formats"])
         feature_formats = {fmt for fmt, tag in FORMAT_TAGS.items() if fmt in stated_formats and tag in skills}
         format_match |= feature_formats
@@ -86,19 +101,18 @@ def rank(db, job, today):
         )
         difficulty = 2 if item["difficulty"] == target else int(item["difficulty"] != "unknown")
         tie = min(len(preferred - direct), 2) * 2 + 2 * bool(language_fit) + difficulty
-        diversity = direct | preferred | mentioned | inferred | {primary}
         ranked.append({
             **item, "matches": matches, "matching_interview_formats": sorted(format_match),
-            "matching_languages": sorted(language_fit), "employer_evidence": evidence,
+            "matching_languages": sorted(language_fit), "practice_language": practice_language,
+            "employer_evidence": evidence,
             "score": {"relevance_tier": tier, "role_strength": role_strength, "company_evidence": company_bonus,
                       "tie_breakers": tie},
-            "coverage": diversity,
         })
 
     # Avoid repeatedly selecting exercises on the same explicit skill or primary topic.
     # A new matched primary topic can advance a near tie, but a lower tier never wins on evidence.
     result = []
-    covered = set()
+    covered_required, covered_mentioned = set(), set()
     primary_counts = {}
     # Keep both halves of a mixed SQL/programming posting represented when possible.
     needs = []
@@ -109,11 +123,14 @@ def rank(db, job, today):
         def order(item):
             primary = item["primary_topic"]
             repeats = primary_counts.get(primary, 0)
-            explicit = (set(item["matches"]["required"]) | set(item["matches"]["mentioned"]))
-            novel = min(2, len((explicit - GENERIC) - covered))
+            required = set(item["matches"]["required"]) - GENERIC
+            mentioned = set(item["matches"]["mentioned"]) - GENERIC - has["required"]
+            new_required = min(3, len(required - covered_required))
+            new_mentioned = min(2, len(mentioned - covered_mentioned))
+            overlap = any(closely_related(item, other) for other in result)
             score = item["score"]
             language_coverage = any(need.intersection(item["languages"]) for need in needs)
-            adjustment = 3 * novel - 9 * repeats + 6 * language_coverage
+            adjustment = 9 * new_required + 2 * new_mentioned - 9 * repeats - 18 * overlap + 6 * language_coverage
             return (-score["relevance_tier"], -(score["role_strength"] + adjustment),
                     -score["company_evidence"], -score["tie_breakers"], item["id"])
 
@@ -126,7 +143,8 @@ def rank(db, job, today):
         key = order(chosen)
         chosen["score"]["diversity_adjustment"] = -key[1] - chosen["score"]["role_strength"]
         primary_counts[primary] = primary_counts.get(primary, 0) + 1
-        covered.update(chosen.pop("coverage"))
+        covered_required.update(chosen["matches"]["required"])
+        covered_mentioned.update(chosen["matches"]["mentioned"])
         needs = [need for need in needs if not need.intersection(chosen["languages"])]
         result.append(chosen)
     return result

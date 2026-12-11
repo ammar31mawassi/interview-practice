@@ -1,0 +1,20 @@
+{
+  "max_near_duplicate_pairs": 0,
+  "minimum_covered": {
+    "backend-python-sql": 5,
+    "backend-go": 4,
+    "frontend-a11y": 5,
+    "frontend-browser": 6,
+    "qa-browser": 4,
+    "qa-api": 5,
+    "data-pipeline": 6,
+    "data-analytics": 6,
+    "embedded-cpp": 6,
+    "embedded-rust": 5,
+    "systems-design": 5,
+    "algorithms-entry": 6,
+    "algorithms-specialist": 6,
+    "weak-company-evidence": 4,
+    "unknown-specialty": 0
+  }
+}

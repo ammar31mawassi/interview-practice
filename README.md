@@ -56,3 +56,5 @@ These commands read the local catalog and show public question links. Open a lin
 - The catalog is local. Import a reviewed file separately from searching. A short starter catalog and sparse company reports mean some roles will get fewer than five suggestions. The rules cover common English posting layouts and some Hebrew headings. JavaScript-only career sites, login walls, and unusual posting markup can require a text fallback.
 
 Run the offline tests with `py -3 -m unittest discover -s tests -v`. Public postings can expire after verification. A model-assisted parser, additional ATS adapters, and a hosted service are future extensions.
+
+Run `py -3 -m benchmarks.ranking --check` for the [15-posting ranking benchmark](benchmarks/README.md). It checks required-skill coverage, near-duplicates, and representative ranking regressions.
