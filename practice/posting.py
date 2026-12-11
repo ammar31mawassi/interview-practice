@@ -56,7 +56,7 @@ def clean(value):
     return re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]", "", str(value or "").replace("\r", ""))
 
 
-def canonical(url, *, normalize_amazon=True):
+def canonical(url, *, normalize_amazon=True, trim_path=True):
     # Adapted from Job Hunt's hunt_sources.canonical. See docs/JOB-HUNT-LICENSE.txt.
     if re.search(r"[\x00-\x20\x7f-\x9f\\]", url):
         raise PostingError("The URL contains invalid characters.")
@@ -70,7 +70,7 @@ def canonical(url, *, normalize_amazon=True):
         host = "[" + host + "]"
     if parsed.port:
         host += f":{parsed.port}"
-    path = parsed.path.rstrip("/") or "/"
+    path = (parsed.path.rstrip("/") if trim_path else parsed.path) or "/"
     if normalize_amazon and hostname in {"amazon.jobs", "www.amazon.jobs"}:
         match = re.search(r"/jobs/(\d+)", path)
         if match:
@@ -110,7 +110,8 @@ class PublicReader:
             except HTTPError as error:
                 with error:
                     if error.code in {301, 302, 303, 307, 308} and error.headers.get("Location"):
-                        url = canonical(urljoin(url, error.headers["Location"]), normalize_amazon=False)
+                        url = canonical(urljoin(url, error.headers["Location"]),
+                                        normalize_amazon=False, trim_path=False)
                         continue
                 raise
             except (URLError, OSError, LookupError) as error:

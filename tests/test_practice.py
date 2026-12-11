@@ -57,6 +57,32 @@ class CatalogTest(unittest.TestCase):
                                      and item["languages"] == ["javascript", "typescript"]
                                      for item in result["questions"]))
 
+    def test_inline_bilingual_sections_and_related_job_cutoff(self):
+        text = ("תיאור התפקיד: בניית שירותים. דרישות התפקיד: ✔ ניסיון בPython ובעיבוד נתונים – חובה "
+                "✔ REST APIs; יתרונות: ניסיון בReact ובדיקות אוטומטיות. "
+                "משרות נוספות: דרישות: Ruby חובה")
+        job = requirements.analyze(posting.Listing("Backend Engineer", None, text, "Fixture"))
+        self.assertTrue({"python", "data-pipelines", "apis"} <= job["required"].keys())
+        self.assertTrue({"react", "test-automation"} <= job["preferred"].keys())
+        self.assertFalse({"react", "test-automation"} & job["required"].keys())
+        self.assertNotIn("ruby", job["languages"])
+
+    def test_inline_optional_examples_do_not_downgrade_required_skills(self):
+        text = ("Requirements: Build software end to end. Experience with cloud data warehouses (Snowflake preferred) and SQL; "
+                "Python (preferred), Java or Go. Also valuable: React. "
+                "Responsibilities: Develop Node.js services.")
+        job = requirements.analyze(posting.Listing("Backend Engineer", None, text, "Fixture"))
+        self.assertTrue({"sql", "java", "go"} <= job["required"].keys())
+        self.assertTrue({"python", "react"} <= job["preferred"].keys())
+        self.assertFalse({"python", "react", "javascript", "browser-testing"} & job["required"].keys())
+        self.assertIn("(Snowflake preferred)", job["required"]["sql"][0])
+
+    def test_hebrew_explicit_preference_overrides_tenure_and_required_heading(self):
+        text = "דרישות חובה: ניסיון בPython חובה, ניסיון של לפחות שנתיים בReact – יתרון; SQL לא חובה"
+        job = requirements.analyze(posting.Listing("Developer", None, text, "Fixture"))
+        self.assertEqual(set(job["required"]), {"python"})
+        self.assertTrue({"react", "sql"} <= job["preferred"].keys())
+
     def test_sql_analysis_role_keeps_ui_exercises_out_of_shortlist(self):
         text = ("Required skills & experience\nStrong data validation and performance tuning.\n"
                 "Proficiency in Python or TypeScript/JavaScript for automation, API integration, and data analysis.\n"
@@ -317,6 +343,8 @@ class PostingTests(unittest.TestCase):
         self.assertEqual(posting.canonical(url + "?utm_source=test#apply"), url)
         self.assertEqual(posting.canonical("https://www.amazon.jobs/en/jobs/123/slug"),
                          "https://www.amazon.jobs/en/jobs/123")
+        self.assertEqual(posting.canonical("https://example.org/job/123/", trim_path=False),
+                         "https://example.org/job/123/")
         self.assertTrue(posting.expired("2020-08-02"))
 
     def test_rejects_private_ip_before_fetch(self):

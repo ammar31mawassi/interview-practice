@@ -60,3 +60,5 @@ Run the offline tests with `py -3 -m unittest discover -s tests -v`. Public post
 Run `py -3 -m benchmarks.ranking --check` for the [15-posting ranking benchmark](benchmarks/README.md). It checks required-skill coverage, near-duplicates, and representative ranking regressions.
 
 Run `py -3 -m benchmarks.live` for the [public posting benchmark](benchmarks/live-results.md). It uses the same scoring against real job descriptions and reports unavailable listings separately.
+
+See the [qualification extraction benchmark](benchmarks/qualifications.md) for a before-and-after comparison on English and mixed Hebrew/English postings.

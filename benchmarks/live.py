@@ -38,13 +38,21 @@ def run(cases, snapshots, as_of):
             parsed = requirements.analyze(listing)
             items = ranking.rank(db, parsed, as_of)
             row = score(case, parsed, items)
+            preferred = set(case.get("preferred_skills", []))
+            row["required_extracted"] = row["required"] - len(row["missing_from_parser"])
+            row["preferred_expected"] = len(preferred)
+            row["preferred_extracted"] = len(preferred & (parsed["preferred"].keys() - parsed["required"].keys()))
+            row["preferred_mislabeled_required"] = sorted(preferred & parsed["required"].keys())
             options = {skill: {skill} for skill in case["skills"]}
             options.update({name: set(tags) for name, tags in case.get("skill_alternatives", {}).items()})
             missed = row["missing_from_parser"] + row["missing_from_top_five"]
             row["catalog_gaps"] = sorted(skill for skill in missed if not options[skill] & available_tags)
             results.append(row | {"url": case["url"], "title": listing.title, "employer": listing.employer,
                                   "reader": listing.source})
-    return summarize(results) | {"unavailable": unavailable}
+    extraction = {field: sum(row[field] for row in results)
+                  for field in ("required_extracted", "preferred_expected", "preferred_extracted")}
+    extraction["preferred_mislabeled_required"] = sum(len(row["preferred_mislabeled_required"]) for row in results)
+    return summarize(results) | {"extraction": extraction, "unavailable": unavailable}
 
 
 def main():
@@ -53,8 +61,9 @@ def main():
     mode.add_argument("--snapshot", type=Path, help="Replay a local snapshot file")
     mode.add_argument("--save-snapshot", type=Path, help="Fetch live and save listing text locally for replay")
     parser.add_argument("--as-of", type=datetime.fromisoformat, help="Date used for evidence age, YYYY-MM-DD")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST, help="Use a different set of labeled postings")
     args = parser.parse_args()
-    cases = json.loads(MANIFEST.read_text(encoding="utf-8-sig"))
+    cases = json.loads(args.manifest.read_text(encoding="utf-8-sig"))
     if args.snapshot:
         snapshots = json.loads(args.snapshot.read_text(encoding="utf-8-sig"))
     else:

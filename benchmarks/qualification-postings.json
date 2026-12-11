@@ -1,0 +1,14 @@
+[
+  {"id":"atbay","url":"https://job-boards.greenhouse.io/atbayjobs/jobs/6621630003","skills":["backend","apis","sql","distributed-systems"],"preferred_skills":["python"]},
+  {"id":"monticello","url":"https://job-boards.greenhouse.io/monticelloam/jobs/4418765009","skills":["python","apis","backend","data-pipelines","sql"],"preferred_skills":["react","frontend"]},
+  {"id":"idme","url":"https://job-boards.greenhouse.io/idme/jobs/7856370003","skills":["react","typescript","dom","css","accessibility","performance","apis","api-contract"],"preferred_skills":["java","ruby","sql"]},
+  {"id":"forma","url":"https://job-boards.greenhouse.io/formaaiinc/jobs/4489736005","skills":["react","typescript","javascript","frontend","performance","testing","analytics"],"preferred_skills":["python","java","sql"]},
+  {"id":"infuse","url":"https://job-boards.greenhouse.io/infuse/jobs/4751780005","skills":["php","typescript","react","testing","performance"],"preferred_skills":["javascript","test-automation"]},
+  {"id":"pagaya","url":"https://job-boards.greenhouse.io/pagayais/jobs/7981453003","skills":["backend","python","system-design"],"preferred_skills":[]},
+  {"id":"ebury","url":"https://job-boards.greenhouse.io/ebury/jobs/5040939101","skills":["python","apis","distributed-systems","transactions"],"preferred_skills":[]},
+  {"id":"aspen","url":"https://job-boards.greenhouse.io/aspenviewtech/jobs/4442996009","skills":["test-automation","browser-testing","apis","sql"],"preferred_skills":["performance"]},
+  {"id":"comblack1","url":"https://comblack.co.il/careers/position-25558/","skills":["python","sql","object-oriented","data-pipelines"],"preferred_skills":[]},
+  {"id":"comblack2","url":"https://comblack.co.il/careers/position-26092/","skills":["python","apis","data-pipelines"],"preferred_skills":["algorithms"]},
+  {"id":"comblack3","url":"https://comblack.co.il/careers/position-25955/","skills":["backend","python","apis","data-pipelines"],"preferred_skills":["react"]},
+  {"id":"comblackqa","url":"https://comblack.co.il/careers/position-26104/","skills":["testing","apis","sql","data-validation"],"preferred_skills":["test-automation","browser-testing"]}
+]
