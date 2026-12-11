@@ -74,6 +74,9 @@ def rank(db, job, today):
     ranked = []
     for item in pool:
         skills = tags(item)
+        if (item.get("catalog_group") == "competitive-programming"
+                and (item["language_scope"] != "neutral" or "interactive" in skills)):
+            continue
         if data_role and not frontend_required and skills & {"frontend", "browser-testing"}:
             continue
         item_languages = set(item["languages"])
@@ -158,8 +161,9 @@ def rank(db, job, today):
                     data_fit_adjustment = -6
             adjustment = (9 * new_required + 2 * new_mentioned - 9 * repeats - 18 * overlap
                           + 6 * language_coverage + data_fit_adjustment)
-            return (-score["relevance_tier"], -(score["role_strength"] + adjustment),
-                    -score["company_evidence"], -score["tie_breakers"], item["id"])
+            return (-score["relevance_tier"], bool(item.get("catalog_group")),
+                    -(score["role_strength"] + adjustment), -score["company_evidence"],
+                    -score["tie_breakers"], item["id"])
 
         eligible = ranked
         if needs and 5 - len(result) <= len(needs):
@@ -172,7 +176,7 @@ def rank(db, job, today):
         ranked.remove(chosen)
         primary = chosen["primary_topic"]
         key = order(chosen)
-        chosen["score"]["diversity_adjustment"] = -key[1] - chosen["score"]["role_strength"]
+        chosen["score"]["diversity_adjustment"] = -key[2] - chosen["score"]["role_strength"]
         primary_counts[primary] = primary_counts.get(primary, 0) + 1
         covered_required.update(chosen["matches"]["required"])
         for alternatives in language_alternatives:

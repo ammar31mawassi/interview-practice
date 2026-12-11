@@ -1,0 +1,2473 @@
+{
+  "ex-accumulate": [
+    "c#",
+    "rust"
+  ],
+  "ex-acronym": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-affine-cipher": [
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-airport-robot": [
+    "go"
+  ],
+  "ex-all-your-base": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-allergies": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-alphametics": [
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "typescript"
+  ],
+  "ex-amusement-park": [
+    "ruby"
+  ],
+  "ex-amusement-park-improvements": [
+    "ruby"
+  ],
+  "ex-anagram": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-animal-magic": [
+    "go"
+  ],
+  "ex-annalyns-infiltration": [
+    "c#",
+    "go",
+    "java"
+  ],
+  "ex-armstrong-numbers": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-assembly-line": [
+    "ruby",
+    "rust"
+  ],
+  "ex-atbash-cipher": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-attack-of-the-trolls": [
+    "c#"
+  ],
+  "ex-authentication-system": [
+    "c#"
+  ],
+  "ex-baffling-birthdays": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "php",
+    "r"
+  ],
+  "ex-bank-account": [
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "typescript"
+  ],
+  "ex-basketball-website": [
+    "elixir"
+  ],
+  "ex-beauty-salon-goes-global": [
+    "c#"
+  ],
+  "ex-beauty-salon-regulars": [
+    "java"
+  ],
+  "ex-beer-song": [
+    "c",
+    "c++"
+  ],
+  "ex-binary": [
+    "c",
+    "c++"
+  ],
+  "ex-binary-search": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-binary-search-tree": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-bird-count": [
+    "elixir",
+    "ruby"
+  ],
+  "ex-bird-watcher": [
+    "c#",
+    "go",
+    "java",
+    "swift"
+  ],
+  "ex-blackjack": [
+    "go",
+    "ruby"
+  ],
+  "ex-bob": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-bomb-defuser": [
+    "swift"
+  ],
+  "ex-book-store": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "ruby",
+    "rust"
+  ],
+  "ex-booking-up-for-beauty": [
+    "c#",
+    "go",
+    "java"
+  ],
+  "ex-bottle-song": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-boutique-inventory": [
+    "elixir",
+    "ruby"
+  ],
+  "ex-boutique-inventory-improvements": [
+    "ruby"
+  ],
+  "ex-boutique-suggestions": [
+    "elixir"
+  ],
+  "ex-bowling": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-bread-and-potions": [
+    "elixir"
+  ],
+  "ex-building-telemetry": [
+    "c#"
+  ],
+  "ex-calculator-conundrum": [
+    "c#",
+    "java"
+  ],
+  "ex-camicia": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python",
+    "typescript"
+  ],
+  "ex-captains-log": [
+    "elixir",
+    "java",
+    "javascript"
+  ],
+  "ex-card-tricks": [
+    "go"
+  ],
+  "ex-cars-assemble": [
+    "c#",
+    "go",
+    "java"
+  ],
+  "ex-census": [
+    "go"
+  ],
+  "ex-change": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "typescript"
+  ],
+  "ex-chess-game": [
+    "ruby"
+  ],
+  "ex-chessboard": [
+    "elixir",
+    "go",
+    "swift"
+  ],
+  "ex-circular-buffer": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-city-office": [
+    "elixir"
+  ],
+  "ex-clock": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-collatz-conjecture": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-community-garden": [
+    "elixir"
+  ],
+  "ex-complex-numbers": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-connect": [
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "ruby",
+    "typescript"
+  ],
+  "ex-crypto-square": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-custom-set": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-custom-signs": [
+    "swift"
+  ],
+  "ex-dancing-dots": [
+    "elixir"
+  ],
+  "ex-darts": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-decimal": [
+    "rust"
+  ],
+  "ex-developer-privileges": [
+    "c#"
+  ],
+  "ex-diamond": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-difference-of-squares": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-diffie-hellman": [
+    "c#",
+    "go",
+    "javascript",
+    "kotlin",
+    "typescript"
+  ],
+  "ex-dna-encoding": [
+    "elixir"
+  ],
+  "ex-dnd-character": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-doctor-data": [
+    "c++"
+  ],
+  "ex-dominoes": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "ruby",
+    "rust",
+    "swift"
+  ],
+  "ex-dot-dsl": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "python",
+    "rust"
+  ],
+  "ex-doubly-linked-list": [
+    "rust"
+  ],
+  "ex-election-day": [
+    "c++",
+    "go"
+  ],
+  "ex-eliuds-eggs": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "typescript"
+  ],
+  "ex-ellens-alien-game": [
+    "c++"
+  ],
+  "ex-error-handling": [
+    "c#",
+    "go",
+    "java",
+    "javascript"
+  ],
+  "ex-etl": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-expenses": [
+    "go"
+  ],
+  "ex-expert-mixologist": [
+    "swift"
+  ],
+  "ex-faceid-2": [
+    "c#"
+  ],
+  "ex-file-sniffer": [
+    "elixir"
+  ],
+  "ex-fizzy": [
+    "rust"
+  ],
+  "ex-flatten-array": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-flower-field": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-food-chain": [
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-football-match-reports": [
+    "c#",
+    "java"
+  ],
+  "ex-forth": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust"
+  ],
+  "ex-freelancer-rates": [
+    "c++",
+    "elixir",
+    "swift"
+  ],
+  "ex-game-of-life": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "swift",
+    "typescript"
+  ],
+  "ex-generic-set": [
+    "go"
+  ],
+  "ex-german-sysadmin": [
+    "elixir"
+  ],
+  "ex-gigasecond": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-gilded-rose": [
+    "ruby"
+  ],
+  "ex-go-counting": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python"
+  ],
+  "ex-gotta-snatch-em-all": [
+    "elixir",
+    "java"
+  ],
+  "ex-grade-school": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-grains": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-grep": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python",
+    "ruby",
+    "rust"
+  ],
+  "ex-gross-store": [
+    "go"
+  ],
+  "ex-guessing-game": [
+    "elixir"
+  ],
+  "ex-gym-front-desk": [
+    "java"
+  ],
+  "ex-hamming": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-hangman": [
+    "java"
+  ],
+  "ex-health-statistics": [
+    "rust"
+  ],
+  "ex-hello-world": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-hexadecimal": [
+    "c++"
+  ],
+  "ex-high-school-sweetheart": [
+    "elixir"
+  ],
+  "ex-high-school-sweethearts": [
+    "c#"
+  ],
+  "ex-high-score": [
+    "elixir"
+  ],
+  "ex-high-score-board": [
+    "swift"
+  ],
+  "ex-high-scores": [
+    "c",
+    "c#",
+    "c++",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift"
+  ],
+  "ex-house": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-hyper-optimized-telemetry": [
+    "c#"
+  ],
+  "ex-hyperia-forex": [
+    "c#"
+  ],
+  "ex-hyperinflation-hits-hyperia": [
+    "c#"
+  ],
+  "ex-instruments-of-texas": [
+    "c#"
+  ],
+  "ex-interest-is-interesting": [
+    "c#",
+    "c++",
+    "go"
+  ],
+  "ex-intergalactic-transmission": [
+    "bash",
+    "c",
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "php"
+  ],
+  "ex-international-calling-connoisseur": [
+    "c#",
+    "java"
+  ],
+  "ex-isbn-verifier": [
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-isogram": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-jedliks-toy-car": [
+    "java"
+  ],
+  "ex-jedliks-toys": [
+    "c#",
+    "go"
+  ],
+  "ex-karls-languages": [
+    "java"
+  ],
+  "ex-killer-sudoku-helper": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r"
+  ],
+  "ex-kindergarten-garden": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-kitchen-calculator": [
+    "elixir"
+  ],
+  "ex-knapsack": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-land-grab-in-space": [
+    "c#"
+  ],
+  "ex-language-list": [
+    "elixir"
+  ],
+  "ex-largest-series-product": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-lasagna": [
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "ruby",
+    "swift"
+  ],
+  "ex-lasagna-master": [
+    "c++",
+    "go",
+    "swift"
+  ],
+  "ex-last-will": [
+    "c++",
+    "ruby"
+  ],
+  "ex-leap": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-ledger": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python"
+  ],
+  "ex-lens-person": [
+    "javascript"
+  ],
+  "ex-library-fees": [
+    "elixir"
+  ],
+  "ex-line-up": [
+    "c#",
+    "elixir",
+    "go",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "typescript"
+  ],
+  "ex-linked-list": [
+    "c",
+    "c#",
+    "c++",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-list-ops": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-locomotive-engineer": [
+    "ruby"
+  ],
+  "ex-log-analysis": [
+    "c#"
+  ],
+  "ex-log-level": [
+    "elixir"
+  ],
+  "ex-log-levels": [
+    "c#",
+    "c++",
+    "java"
+  ],
+  "ex-log-line-parser": [
+    "ruby"
+  ],
+  "ex-log-lines": [
+    "swift"
+  ],
+  "ex-log-parser": [
+    "elixir"
+  ],
+  "ex-logs-logs-logs": [
+    "c#",
+    "go",
+    "java"
+  ],
+  "ex-low-power-embedded-game": [
+    "rust"
+  ],
+  "ex-lucas-numbers": [
+    "elixir"
+  ],
+  "ex-lucians-luscious-lasagna": [
+    "c#",
+    "rust"
+  ],
+  "ex-luhn": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-luhn-from": [
+    "rust"
+  ],
+  "ex-luhn-trait": [
+    "rust"
+  ],
+  "ex-macros": [
+    "rust"
+  ],
+  "ex-magazine-cutout": [
+    "rust"
+  ],
+  "ex-magician-in-training": [
+    "swift"
+  ],
+  "ex-making-the-grade": [
+    "c++"
+  ],
+  "ex-markdown": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python"
+  ],
+  "ex-mask-credit-card": [
+    "php"
+  ],
+  "ex-matching-brackets": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-matrix": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-meetup": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift"
+  ],
+  "ex-meteorology": [
+    "go"
+  ],
+  "ex-micro-blog": [
+    "go",
+    "java",
+    "javascript",
+    "php"
+  ],
+  "ex-microwave": [
+    "ruby"
+  ],
+  "ex-moviegoer": [
+    "ruby"
+  ],
+  "ex-name-badge": [
+    "elixir"
+  ],
+  "ex-need-for-speed": [
+    "c#",
+    "elixir",
+    "go",
+    "java"
+  ],
+  "ex-new-passport": [
+    "elixir"
+  ],
+  "ex-newsletter": [
+    "elixir"
+  ],
+  "ex-nth-prime": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-nucleotide-count": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-object-relational-mapping": [
+    "c#"
+  ],
+  "ex-ocr-numbers": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-orm-in-one-go": [
+    "c#"
+  ],
+  "ex-paasio": [
+    "go",
+    "python",
+    "rust"
+  ],
+  "ex-pacman-rules": [
+    "c++",
+    "elixir"
+  ],
+  "ex-paint-by-number": [
+    "elixir"
+  ],
+  "ex-palindrome-products": [
+    "c",
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-pangram": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-parallel-letter-frequency": [
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "ruby",
+    "rust"
+  ],
+  "ex-parsing-log-files": [
+    "c#",
+    "go"
+  ],
+  "ex-party-robot": [
+    "go"
+  ],
+  "ex-pascals-triangle": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-perfect-numbers": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-phone-number": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-phone-number-analysis": [
+    "c#"
+  ],
+  "ex-piecing-it-together": [
+    "elixir",
+    "go",
+    "java"
+  ],
+  "ex-pig-latin": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-pizza-slices": [
+    "swift"
+  ],
+  "ex-poetry-club": [
+    "swift"
+  ],
+  "ex-poker": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-port-palermo": [
+    "ruby"
+  ],
+  "ex-pov": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "python",
+    "rust"
+  ],
+  "ex-power-of-troy": [
+    "c++"
+  ],
+  "ex-prime-factors": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-prism": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "typescript"
+  ],
+  "ex-promises": [
+    "javascript"
+  ],
+  "ex-protein-translation": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-proverb": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-pythagorean-triplet": [
+    "c",
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-queen-attack": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-rail-fence-cipher": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift"
+  ],
+  "ex-raindrops": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-rate-limiter": [
+    "java"
+  ],
+  "ex-rational-numbers": [
+    "c",
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python",
+    "typescript"
+  ],
+  "ex-react": [
+    "c",
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "rust",
+    "typescript"
+  ],
+  "ex-rectangles": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python",
+    "rust",
+    "typescript"
+  ],
+  "ex-recycling-robot": [
+    "javascript"
+  ],
+  "ex-red-vs-blue-darwin-style": [
+    "c#"
+  ],
+  "ex-relative-distance": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "typescript"
+  ],
+  "ex-remote-control-car": [
+    "elixir"
+  ],
+  "ex-remote-control-cleanup": [
+    "c#"
+  ],
+  "ex-remote-control-competition": [
+    "c#",
+    "java"
+  ],
+  "ex-resistor-color": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-resistor-color-duo": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-resistor-color-expert": [
+    "python"
+  ],
+  "ex-resistor-color-tolerance": [
+    "go"
+  ],
+  "ex-resistor-color-trio": [
+    "c",
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-rest-api": [
+    "c#",
+    "go",
+    "java",
+    "javascript",
+    "python"
+  ],
+  "ex-reverse-string": [
+    "c",
+    "c#",
+    "c++",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-rna-transcription": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-robot-name": [
+    "c#",
+    "c++",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-robot-simulator": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-role-playing-game": [
+    "rust"
+  ],
+  "ex-roll-the-die": [
+    "c#"
+  ],
+  "ex-roman-numerals": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-rotational-cipher": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-rpg-character-sheet": [
+    "elixir"
+  ],
+  "ex-rpn-calculator": [
+    "elixir",
+    "rust"
+  ],
+  "ex-rpn-calculator-inspection": [
+    "elixir"
+  ],
+  "ex-run-length-encoding": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-saddle-points": [
+    "c",
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-salary-calculator": [
+    "java"
+  ],
+  "ex-santas-helper": [
+    "swift"
+  ],
+  "ex-satellite": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python",
+    "typescript"
+  ],
+  "ex-save-the-cow": [
+    "c#",
+    "go",
+    "php",
+    "python"
+  ],
+  "ex-savings-account": [
+    "ruby"
+  ],
+  "ex-say": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-scale-generator": [
+    "python"
+  ],
+  "ex-scrabble-score": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-secret-agent": [
+    "swift"
+  ],
+  "ex-secret-handshake": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-secrets": [
+    "elixir",
+    "java"
+  ],
+  "ex-secure-munchester-united": [
+    "c#"
+  ],
+  "ex-semi-structured-logs": [
+    "rust"
+  ],
+  "ex-series": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-sgf-parsing": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python",
+    "swift"
+  ],
+  "ex-short-fibonacci": [
+    "rust"
+  ],
+  "ex-sieve": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-simple-calculator": [
+    "ruby"
+  ],
+  "ex-simple-cipher": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-simple-linked-list": [
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python",
+    "ruby",
+    "rust",
+    "swift"
+  ],
+  "ex-sorting-room": [
+    "go"
+  ],
+  "ex-space-age": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-speedywagon": [
+    "c++"
+  ],
+  "ex-spiral-matrix": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-split-second-stopwatch": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "typescript"
+  ],
+  "ex-sql-builder": [
+    "go"
+  ],
+  "ex-square-root": [
+    "c",
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "swift",
+    "typescript"
+  ],
+  "ex-squeaky-clean": [
+    "c#",
+    "java"
+  ],
+  "ex-stack-underflow": [
+    "elixir"
+  ],
+  "ex-state-of-tic-tac-toe": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "typescript"
+  ],
+  "ex-strain": [
+    "c#",
+    "elixir",
+    "go",
+    "javascript",
+    "php",
+    "r",
+    "swift",
+    "typescript"
+  ],
+  "ex-sublist": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-sum-of-multiples": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-swift-scheduling": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "php",
+    "python",
+    "r"
+  ],
+  "ex-take-a-number": [
+    "elixir"
+  ],
+  "ex-take-a-number-deluxe": [
+    "elixir"
+  ],
+  "ex-the-farm": [
+    "go"
+  ],
+  "ex-the-weather-in-deather": [
+    "c#"
+  ],
+  "ex-tim-from-marketing": [
+    "c#",
+    "java"
+  ],
+  "ex-top-secret": [
+    "elixir"
+  ],
+  "ex-tournament": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-tracks-on-tracks-on-tracks": [
+    "c#"
+  ],
+  "ex-transpose": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-tree-building": [
+    "c#",
+    "go",
+    "java",
+    "python"
+  ],
+  "ex-triangle": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-trinary": [
+    "c++"
+  ],
+  "ex-troll-the-trolls": [
+    "c++"
+  ],
+  "ex-twelve-days": [
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-two-bucket": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "typescript"
+  ],
+  "ex-two-fer": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "swift",
+    "typescript"
+  ],
+  "ex-variable-length-quantity": [
+    "c",
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "r",
+    "rust",
+    "typescript"
+  ],
+  "ex-vehicle-purchase": [
+    "c++",
+    "go",
+    "swift"
+  ],
+  "ex-weather-forecast": [
+    "go"
+  ],
+  "ex-weather-report": [
+    "sql"
+  ],
+  "ex-weighing-machine": [
+    "c#"
+  ],
+  "ex-welcome-to-tech-palace": [
+    "go"
+  ],
+  "ex-windowing-system": [
+    "swift"
+  ],
+  "ex-wine-cellar": [
+    "elixir"
+  ],
+  "ex-wizards-and-warriors": [
+    "c#",
+    "java"
+  ],
+  "ex-wizards-and-warriors-2": [
+    "c#",
+    "java"
+  ],
+  "ex-word-count": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-word-search": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "php",
+    "python",
+    "swift",
+    "typescript"
+  ],
+  "ex-wordy": [
+    "c",
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-xorcism": [
+    "rust"
+  ],
+  "ex-yacht": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "ruby",
+    "rust",
+    "swift",
+    "typescript"
+  ],
+  "ex-zebra-puzzle": [
+    "c",
+    "c#",
+    "c++",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "kotlin",
+    "php",
+    "python",
+    "r",
+    "ruby"
+  ],
+  "ex-zipper": [
+    "c#",
+    "elixir",
+    "go",
+    "java",
+    "javascript",
+    "python",
+    "ruby"
+  ]
+}

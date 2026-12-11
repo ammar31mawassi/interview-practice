@@ -10,7 +10,7 @@ from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import catalog, posting, ranking, requirements
+from . import catalog, codeforces, posting, ranking, requirements
 
 CACHE_TTL = timedelta(hours=12)
 MAX_FILE = posting.MAX_DESCRIPTION * 4
@@ -103,6 +103,16 @@ def words(values):
     return ", ".join(values) or "none identified"
 
 
+def language_label(item):
+    if item["language_scope"] == "neutral":
+        return "Language-flexible"
+    if len(item["languages"]) > 1:
+        return "Available in " + words(item["languages"])
+    if item["languages"] or item["runtimes"]:
+        return words(item["languages"] + item["runtimes"])
+    return "Language unspecified"
+
+
 def show_result(result):
     job = result["posting"]
     print(f"{job['title'] or 'Unknown role'} at {job['employer'] or 'Unknown employer'}")
@@ -125,6 +135,7 @@ def show_result(result):
     for number, item in enumerate(result["questions"], 1):
         print(f"\n{number}. {item['title']} · {item['difficulty'].capitalize()} · {item['source']}")
         print("   " + (item["url"] or "No public question link."))
+        print("   " + language_label(item))
         if item.get("reference_url"):
             print("   Reference · " + item["reference_url"])
         if item.get("exercise_path"):
@@ -164,6 +175,8 @@ def show_payload(value):
 def parse_catalog(argv):
     parser = argparse.ArgumentParser(prog="search-q catalog", description="Manage the local practice catalog.")
     commands = parser.add_subparsers(dest="command", required=True)
+    refresh = commands.add_parser("refresh-codeforces", help="Fetch and merge public problems from Codeforces")
+    refresh.add_argument("--json", action="store_true")
     status = commands.add_parser("status", help="Show coverage, evidence age and last import")
     status.add_argument("--json", action="store_true")
     listing = commands.add_parser("list", help="Browse the local questions and their links")
@@ -198,6 +211,15 @@ def parse_search(argv):
 
 
 def manage(db, args):
+    if args.command == "refresh-codeforces":
+        result = codeforces.refresh(db)
+        if args.json:
+            show_payload(result)
+        else:
+            print(f"Codeforces · {result['received']:,} received · {result['added']:,} added · "
+                  f"{result['updated']:,} updated · {result['unchanged']:,} unchanged · "
+                  f"{result['duplicates']:,} duplicates skipped · {result['missing_public_id']:,} missing public ID")
+        return 0
     if args.command == "list":
         questions = catalog.list_questions(db, source=args.source, tag=args.tag)
         if args.json:
@@ -206,6 +228,7 @@ def manage(db, args):
             for item in questions:
                 print(f"{item['title']} · {item['difficulty']} · {item['source']}")
                 print(f"  {item['url'] or 'No public question link.'}")
+                print("  " + language_label(item))
                 if item.get("reference_url"):
                     print("  Reference · " + item["reference_url"])
                 if item.get("exercise_path"):
@@ -219,7 +242,7 @@ def manage(db, args):
             show_payload(result)
         else:
             print(f"{result['questions']} questions · {result['associations']} employer associations")
-            for field in ("by_source", "by_primary_topic", "languages", "language_neutral", "evidence_types",
+            for field in ("by_source", "by_primary_topic", "languages", "language_neutral", "multi_language", "evidence_types",
                           "stale_associations", "undated_associations", "last_successful_import", "catalog_revision"):
                 value = result[field]
                 if isinstance(value, dict):

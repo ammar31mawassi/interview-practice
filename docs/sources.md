@@ -4,6 +4,8 @@ Reviewed on December 8, 2026. The public ATS endpoints document the intended pos
 
 See the [December 10 Kaggle and GitHub source review](kaggle-github-research.md) for dataset provenance, repository licensing, and the next areas to expand.
 
+The [exercise bank source register](exercise-bank.md) covers the December 11 expansion, including reuse terms, exact snapshots, and the local Codeforces API import.
+
 ## Posting sources
 
 | Source | Fields and coverage | Recency | Use in this project |

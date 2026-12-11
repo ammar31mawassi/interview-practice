@@ -173,10 +173,15 @@ class CatalogTest(unittest.TestCase):
 
     def test_expanded_seed_is_unique_and_can_be_listed_by_source_and_tag(self):
         questions = catalog.list_questions(self.db)
-        self.assertGreaterEqual(len(questions), 300)
+        self.assertGreaterEqual(len(questions), 2_500)
         self.assertEqual(len(questions), len({item["equivalent_key"] for item in questions}))
         linked = [item["url"] for item in questions if item["url"]]
         self.assertEqual(len(linked), len(set(linked)))
+        fingerprints = [fingerprint for item in questions for fingerprint in catalog.distinct_keys(item)]
+        self.assertEqual(len(fingerprints), len(set(fingerprints)))
+        quixbugs = catalog.list_questions(self.db, source="QuixBugs")
+        self.assertEqual(len(quixbugs), 40)
+        self.assertTrue(all(item["languages"] == ["java", "python"] for item in quixbugs))
         self.assertFalse(catalog.status(self.db)["seed_conflicts"])
         leetcode_sql = catalog.list_questions(self.db, source="leetcode", tag="SQL")
         self.assertGreaterEqual(len(leetcode_sql), 25)

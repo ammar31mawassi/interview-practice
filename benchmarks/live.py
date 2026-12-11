@@ -3,14 +3,12 @@
 import argparse
 import json
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
-from benchmarks.ranking import score, summarize
-from practice import catalog, posting, ranking, requirements
+from benchmarks.ranking import benchmark_catalog, score, summarize
+from practice import posting, ranking, requirements
 
 MANIFEST = Path(__file__).with_name("live-postings.json")
 
@@ -22,11 +20,10 @@ def fetch(case):
         return case["id"], {"error": str(error)}
 
 
-def run(cases, snapshots, as_of):
+def run(cases, snapshots, as_of, catalog_path=None):
     results = []
     unavailable = []
-    with TemporaryDirectory() as directory, closing(catalog.connect(Path(directory) / "live.sqlite3")) as db:
-        catalog.bootstrap(db)
+    with benchmark_catalog(catalog_path) as db:
         available_tags = {row[0] for row in db.execute("SELECT DISTINCT tag FROM question_tag")}
         for case in cases:
             snapshot = snapshots.get(case["id"], {})
@@ -62,6 +59,7 @@ def main():
     mode.add_argument("--save-snapshot", type=Path, help="Fetch live and save listing text locally for replay")
     parser.add_argument("--as-of", type=datetime.fromisoformat, help="Date used for evidence age, YYYY-MM-DD")
     parser.add_argument("--manifest", type=Path, default=MANIFEST, help="Use a different set of labeled postings")
+    parser.add_argument("--catalog", type=Path, help="Replay on a copy of an existing catalog database")
     args = parser.parse_args()
     cases = json.loads(args.manifest.read_text(encoding="utf-8-sig"))
     if args.snapshot:
@@ -73,7 +71,7 @@ def main():
             with args.save_snapshot.open("x", encoding="utf-8") as out:
                 json.dump(snapshots, out, ensure_ascii=False)
     today = args.as_of.date() if args.as_of else datetime.now(timezone.utc).date()
-    report = run(cases, snapshots, today)
+    report = run(cases, snapshots, today, args.catalog)
     print(json.dumps(report, indent=2, ensure_ascii=True))
     return int(report["postings"] < 12)
 

@@ -2,7 +2,8 @@
 
 import argparse
 import json
-from contextlib import closing
+import sqlite3
+from contextlib import closing, contextmanager
 from datetime import date
 from itertools import combinations
 from pathlib import Path
@@ -77,10 +78,19 @@ def score(case, parsed, items):
     }
 
 
-def run():
-    cases = json.loads(FIXTURES.read_text(encoding="utf-8-sig"))
+@contextmanager
+def benchmark_catalog(path=None):
     with TemporaryDirectory() as directory, closing(catalog.connect(Path(directory) / "benchmark.sqlite3")) as db:
+        if path is not None:
+            with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as source:
+                source.backup(db)
         catalog.bootstrap(db)
+        yield db
+
+
+def run(catalog_path=None):
+    cases = json.loads(FIXTURES.read_text(encoding="utf-8-sig"))
+    with benchmark_catalog(catalog_path) as db:
         reports = [{"kind": "association", "id": case["id"], "question_id": case["weak_report_for"],
                     "employer": case["employer"], "evidence_type": "inferred"}
                    for case in cases if "weak_report_for" in case]
@@ -104,8 +114,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--check", action="store_true", help="Fail on a regression against the checked-in thresholds")
+    parser.add_argument("--catalog", type=Path, help="Replay on a copy of an existing catalog database")
     args = parser.parse_args()
-    report = run()
+    report = run(args.catalog)
     if args.json:
         print(json.dumps(report, indent=2))
     else:

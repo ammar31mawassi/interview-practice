@@ -21,6 +21,7 @@ SEED_BATCHES = {
     "seed_3": ("frontend-qa.json",),
     "seed_4": ("product-exercise-guides.json",),
     "seed_5": ("live-benchmark-exercises.json",),
+    "seed_6": ("bulk-licensed.json",),
 }
 EVIDENCE_TYPES = {
     "employer-published": "Employer-published example",
@@ -38,6 +39,7 @@ CREATE TABLE IF NOT EXISTS question(
 CREATE TABLE IF NOT EXISTS question_alias(
     alias TEXT PRIMARY KEY, question_id TEXT NOT NULL REFERENCES question(id)
 );
+CREATE INDEX IF NOT EXISTS question_title_lookup ON question(title_key);
 CREATE TABLE IF NOT EXISTS question_tag(
     question_id TEXT NOT NULL REFERENCES question(id), tag TEXT NOT NULL,
     PRIMARY KEY(question_id, tag)
@@ -141,7 +143,10 @@ def link(row, field):
     value = string(row, field, limit=2000)
     if not value:
         return None
+    parsed = urlsplit(value)
     value = canonical(value)
+    if parsed.hostname == "github.com" and re.fullmatch(r"L\d+(?:-L\d+)?", parsed.fragment):
+        value += "#" + parsed.fragment
     host = urlsplit(value).hostname
     if re.search(r"\s", value) or "." not in host or host.endswith((".localhost", ".local")):
         raise ValueError(f"{field} must be a public web link")
@@ -171,6 +176,15 @@ def question(row):
     if scope == "specific" and not (item["languages"] or item["runtimes"]):
         raise ValueError("language-specific questions need a language or runtime")
     item["language_scope"] = scope
+    if group := string(row, "catalog_group"):
+        if group not in {"exercise-bank", "competitive-programming"}:
+            raise ValueError("unsupported catalog_group")
+        item["catalog_group"] = group
+    if row.get("source_rating") is not None:
+        rating = row["source_rating"]
+        if type(rating) is not int or not 1 <= rating <= 10_000:
+            raise ValueError("source_rating must be an integer between 1 and 10,000")
+        item["source_rating"] = rating
     item["primary_topic"] = required(row, "primary_topic").lower()
     if item["primary_topic"] not in item["topics"]:
         raise ValueError("primary_topic must occur in topics")
@@ -317,6 +331,76 @@ def invalidate(db):
     db.execute("DELETE FROM ranking_cache")
 
 
+CONTEST_VERSION = re.compile(r"\s*\((?:(?:very )?(?:easy|medium|hard|simplified|extended) version|version [a-z0-9]+)\)\s*$", re.I)
+
+
+def distinct_keys(item):
+    title = CONTEST_VERSION.sub("", item["title"])
+    yield "title", key(title)
+    for field in ("url", "equivalent_key"):
+        if value := item.get(field):
+            yield field, value
+    if prompt := item.get("question_text"):
+        if normalized := key(prompt):
+            yield "prompt", normalized
+
+
+def import_bank(db, rows, origin):
+    """Import a source snapshot inside a transaction, preserving existing catalog records."""
+    added = updated = duplicates = unchanged = 0
+    owners = {}
+    existing = {}
+    for row in db.execute("SELECT data, origin FROM question"):
+        item = json.loads(row["data"])
+        existing[item["id"]] = row
+        for fingerprint in distinct_keys(item):
+            owners.setdefault(fingerprint, item["id"])
+    aliases = {row[0] for row in db.execute("SELECT alias FROM question_alias")}
+    for raw in rows:
+        item = question(raw)
+        item_id = item["id"]
+        fingerprints = list(distinct_keys(item))
+        prior = existing.get(item_id)
+        if (item_id in aliases or (prior and prior["origin"] != origin)
+                or any(owners.get(fp, item_id) != item_id for fp in fingerprints)):
+            duplicates += 1
+            continue
+        if prior and prior["data"] == encode(item):
+            unchanged += 1
+            continue
+        if prior:
+            for fp in distinct_keys(json.loads(prior["data"])):
+                if owners.get(fp) == item_id:
+                    del owners[fp]
+            updated += 1
+        else:
+            added += 1
+        write_question(db, item, origin)
+        existing[item_id] = {"data": encode(item), "origin": origin}
+        for fp in fingerprints:
+            owners[fp] = item_id
+    if added or updated:
+        invalidate(db)
+        db.execute("INSERT OR REPLACE INTO state VALUES ('last_import', ?)", (utc_now(),))
+    return {"added": added, "updated": updated, "duplicates": duplicates, "unchanged": unchanged}
+
+
+def update_exercism_languages(db):
+    path = ROOT / "data" / "exercism-variants.json"
+    variants = json.loads(path.read_text(encoding="utf-8"))
+    changed = False
+    for stored in db.execute("SELECT data FROM question WHERE source_key LIKE 'exercism %' AND origin='seed'").fetchall():
+        item = json.loads(stored["data"])
+        available = set(variants.get(item["id"], variants.get(item["equivalent_key"], [])))
+        previous = set(item["languages"])
+        normalized = {"c++" if language == "cpp" else language for language in previous}
+        if available & normalized and previous != normalized | available:
+            write_question(db, {**item, "languages": sorted(normalized | available)}, "seed")
+            changed = True
+    if changed:
+        invalidate(db)
+
+
 def import_rows(db, rows, *, update=False, preview=False, origin="batch", merge_seed=False):
     changes = []
     conflicts = []
@@ -391,6 +475,11 @@ def bootstrap(db):
                     db.executemany("INSERT OR IGNORE INTO employer_alias VALUES (?, ?)",
                                    [(key(name), key(canonical_name)) for name in [canonical_name, *names]])
             rows = [row for filename in files for row in load_batch(ROOT / "data" / filename)]
+            if version == "seed_6":
+                import_bank(db, rows, "licensed-bank")
+                update_exercism_languages(db)
+                db.execute("INSERT INTO state VALUES (?, '[]')", (version,))
+                continue
             result = import_rows(db, rows, origin="seed", update=version == "seed_4",
                                  merge_seed=version != "seed_1")
             if not result["applied"]:
@@ -459,6 +548,8 @@ def status(db):
         "by_primary_topic": counts(item["primary_topic"] for item in questions),
         "languages": counts(lang for item in questions for lang in item["languages"]),
         "language_neutral": sum(item["language_scope"] == "neutral" for item in questions),
+        "multi_language": sum(item["language_scope"] == "neutral" or len(item["languages"]) > 1
+                              for item in questions),
         "associations": len(reports), "evidence_types": counts(item["evidence_type"] for item in reports),
         "stale_evidence_days": STALE_DAYS,
         "stale_associations": [item["id"] for item in reports if item["report_date"] and item["report_date"] < expiry],
