@@ -1,6 +1,6 @@
 # Interview Practice
 
-Run `search-q "<JOB_LINK>"` in PowerShell to get up to five coding exercises for a role. The starter SQLite catalog has 345 questions across backend, frontend, systems, QA, data, SQL, and programming fundamentals. It includes 150 curated LeetCode links, 159 Exercism exercises, 35 original prompts, and an Amazon prep example. Seven sourced associations cover Amazon and Microsoft.
+Run `search-q "<JOB_LINK>"` in PowerShell to get up to five coding exercises for a role. The starter SQLite catalog has 348 questions across backend, frontend, systems, QA, data, SQL, and programming fundamentals. It includes 150 curated LeetCode links, 159 Exercism exercises, 38 original prompts, and an Amazon prep example. Seven sourced associations cover Amazon and Microsoft.
 
 ## Setup
 
@@ -58,3 +58,5 @@ These commands read the local catalog and show public question links. Open a lin
 Run the offline tests with `py -3 -m unittest discover -s tests -v`. Public postings can expire after verification. A model-assisted parser, additional ATS adapters, and a hosted service are future extensions.
 
 Run `py -3 -m benchmarks.ranking --check` for the [15-posting ranking benchmark](benchmarks/README.md). It checks required-skill coverage, near-duplicates, and representative ranking regressions.
+
+Run `py -3 -m benchmarks.live` for the [public posting benchmark](benchmarks/live-results.md). It uses the same scoring against real job descriptions and reports unavailable listings separately.

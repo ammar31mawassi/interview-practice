@@ -20,6 +20,7 @@ SEED_BATCHES = {
     "seed_2": ("leetcode-expansion.csv", "exercism-expansion.csv"),
     "seed_3": ("frontend-qa.json",),
     "seed_4": ("product-exercise-guides.json",),
+    "seed_5": ("live-benchmark-exercises.json",),
 }
 EVIDENCE_TYPES = {
     "employer-published": "Employer-published example",

@@ -52,18 +52,23 @@ def evaluate(db, case):
         lines.extend(["Interview process:", *interview])
     parsed = requirements.analyze(posting.Listing(case["title"], case.get("employer"), "\n".join(lines), "Benchmark"))
     items = ranking.rank(db, parsed, AS_OF)
-    gold = set(case["skills"])
-    parsed_required = gold & parsed["required"].keys()
+    return score(case, parsed, items)
+
+
+def score(case, parsed, items):
+    gold = {skill: {skill} for skill in case["skills"]}
+    gold.update({name: set(options) for name, options in case.get("skill_alternatives", {}).items()})
+    parsed_required = {name: options & parsed["required"].keys() for name, options in gold.items()}
     practiced = set().union(*(catalog.tags(item) for item in items))
     practiced.update(item["practice_language"] for item in items if item.get("practice_language"))
-    covered = parsed_required & practiced
+    covered = {name for name, tags in parsed_required.items() if tags & practiced}
     duplicates = duplicate_pairs(items)
     formats = set().union(*(set(item["matching_interview_formats"]) for item in items))
     first_tags = catalog.tags(items[0]) if items else set()
     return {
         "id": case["id"], "required": len(gold), "covered": len(covered),
-        "missing_from_parser": sorted(gold - parsed_required),
-        "missing_from_top_five": sorted(parsed_required - covered),
+        "missing_from_parser": sorted(name for name, tags in parsed_required.items() if not tags),
+        "missing_from_top_five": sorted(name for name, tags in parsed_required.items() if tags and name not in covered),
         "missing_formats": sorted(set(case.get("formats", [])) - formats),
         "missing_first_result_skills": sorted(set(case.get("first_result_skills", [])) - first_tags),
         "excess_results": max(0, len(items) - case.get("max_results", 5)),
@@ -83,9 +88,15 @@ def run():
         if not result["applied"]:
             raise ValueError(result["conflicts"])
         results = [evaluate(db, case) for case in cases]
+
+    return summarize(results)
+
+
+def summarize(results):
     covered = sum(item["covered"] for item in results)
     required = sum(item["required"] for item in results)
-    return {"postings": len(results), "covered": covered, "required": required, "coverage": covered / required,
+    return {"postings": len(results), "covered": covered, "required": required,
+            "coverage": covered / required if required else None,
             "near_duplicate_pairs": sum(len(item["near_duplicates"]) for item in results), "cases": results}
 
 

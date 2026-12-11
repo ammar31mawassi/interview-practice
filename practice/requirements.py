@@ -55,20 +55,22 @@ SKILLS = {
     "asynchronous": r"asynchronous|async(?:/await)?|promises?|event loop",
     "react": r"react(?:\.js)?|next\.?js",
     "frontend": r"front[ -]?end|client[- ]side|web interfaces?|ui development",
-    "dom": r"dom|browser apis?|event delegation|html",
+    "dom": r"dom|browser apis?|event delegation|html5?",
     "css": r"css|tailwind|responsive (?:design|layout)",
     "accessibility": r"accessibility|a11y|wcag|aria",
     "testing": r"test(?:s|ing| cases?| coverage| automation| frameworks?| suites?)|qa|sdet|quality assurance|verification|pytest|playwright|vitest",
     "test-automation": r"automated test\w*|test automation|qa automation|playwright|cypress|selenium|web automation",
     "browser-testing": r"playwright|cypress|selenium|cross[- ]browser|end[- ]to[- ]end|e2e",
-    "flaky-tests": r"flak(?:y|iness|e)(?: (?:tests?|control|detection))?|test flak(?:es?|iness)|intermittent test failures?",
+    "flaky-tests": r"flak(?:y|iness|e)(?: (?:tests?|control|detection|rate))?|test flak(?:es?|iness)|intermittent test failures?",
     "api-mocking": r"(?:api|network|request|http) (?:mocking|interception|stubbing)|(?:mock(?:s|ed|ing)?|stub(?:s|bed|bing)?) (?:out )?(?:the )?(?:apis?|requests?|responses?|network calls?)",
+    "api-contract": r"api contracts?|contract (?:tests?|testing|harness)",
     "event-loop": r"event loop|microtasks?|task queues?",
     "closures": r"closures?|currying",
     "unit-testing": r"unit test\w*|pytest|jest|vitest|junit|testing library",
     "debugging": r"debug\w*|troubleshoot\w*|root cause analysis|diagnos\w*",
     "performance": r"performance|optimi[sz]\w*|profiling",
     "embedded": r"embedded(?: systems?| linux)?|firmware|microcontrollers?|drivers?|bare[- ]metal",
+    "embedded-interfaces": r"embedded hardware interfaces?|spi|i2c|uart",
     "linux": r"linux|posix|unix",
     "memory": r"memory management|memory safety|pointers?|buffer management",
     "bit-manipulation": r"bit manipulation|bitwise|bitmasks?|registers?",
@@ -78,6 +80,9 @@ SKILLS = {
     "sql-joins": r"(?:sql|outer|inner|left|right|cross) joins?|joins|relational databases?",
     "sql-aggregation": r"aggregations?|aggregate functions?|group by",
     "sql-window-functions": r"window functions?",
+    "sql-ctes": r"common table expressions?|ctes?",
+    "tableau": r"tableau",
+    "headless-cms": r"(?:headless|composable) (?:cms|content management systems?)",
     "transactions": r"transactions?|idempoten\w*|data consistency",
     "data-modeling": r"data model\w*|schema design|database (?:design|schema\w*)",
 }
@@ -99,7 +104,7 @@ FORMATS = {
     "take-home": r"take[- ]home|at[- ]home (?:exercise|assignment)",
     "assessment": r"online (?:assessment|coding test)|(?:coding|technical|sql) assessment|timed coding",
     "system-design": r"system design (?:interview|round|exercise|assessment)|architecture (?:interview|round)",
-    "sql": r"sql (?:interview|round|exercise|assessment|test)",
+    "sql": r"sql (?:interview|round|exercise|assessment|test)|assessed on (?:advanced )?sql",
     "debugging": r"debugging (?:interview|round|exercise|assessment)",
     "phone-screen": r"phone screen(?:ing)?|recruiter screen(?:ing)?",
     "behavioral": r"behavio[u]?ral (?:interview|round|assessment)",
@@ -107,13 +112,15 @@ FORMATS = {
 }
 
 REQUIRED = re.compile(r"^(?:(?:minimum|basic|required|essential|core|key|technical) )?(?:"
-                      r"qualifications?|requirements?|skills(?: and experience)?|must[- ]haves?|"
+                      r"qualifications?|requirements?|skills(?: (?:and|&) experience)?|must[- ]haves?(?: qualifications?)?|"
+                      r"knowledge and experiences?|candidates should also have|"
+                      r"we(?:'re| are) excited about you because|"
                       r"what (?:you(?:'ll| will)? (?:need|bring)|we(?:'re| are) looking for)|"
                       r"what makes you a great fit|what you bring to the table|about you|"
                       r"who (?:you are|you'll be)|your profile|our ideal candidate|"
                       r"to be successful in this role|you should have|what we require|דרישות(?: התפקיד)?)(?:\s+for this role)?$", re.I)
 PREFERRED = re.compile(r"\b(?:preferred|preferably|ideally|desirable|nice[- ]to[- ]have|bonus|a plus|optional|advantage|יתרון)\b", re.I)
-PREFERRED_HEADING = re.compile(r"^(?:preferred|desired|desirable|nice[- ]to[- ]have|bonus(?: points)?|optional|"
+PREFERRED_HEADING = re.compile(r"^(?:preferred|desired|desirable|nice[- ]to[- ]haves?|bonus(?: points)?|optional|"
                                r"additional|great to have|יתרונות?)(?:\s+(?:qualifications?|requirements?|skills|experience|attributes|for))?$", re.I)
 RESET = re.compile(r"^(?:(?:key |job |your |role )?responsibilities|benefits|about (?:us|the team|the role)|"
                    r"what (?:we offer|you(?:'ll| will) do)|some things you might work on|"
@@ -173,11 +180,13 @@ def analyze(listing, employer_override=None, title_override=None):
 
     required, preferred, mentioned, formats = {}, {}, {}, {}
     qualification_excerpts = {"required": [], "preferred": []}
-    section = "mentioned"
+    # Some short postings open with a direct request for a hands-on specialist
+    # and enumerate the required work without section headings.
+    section = "required" if lines and re.match(r"need (?:an? )?hands-on\b", lines[0], re.I) else "mentioned"
     for line in lines:
         line = line.replace("’", "'")
         heading, colon, rest = line.partition(":")
-        heading = heading.strip(" .!–-")
+        heading = heading.strip(" .!…–-")
         if REQUIRED.fullmatch(heading):
             section = "required"
         elif PREFERRED_HEADING.fullmatch(heading):

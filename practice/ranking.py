@@ -7,6 +7,8 @@ from .catalog import EVIDENCE_TYPES, STALE_DAYS, associations_for, candidates, e
 EVIDENCE_WEIGHT = {"employer-published": 4, "candidate-reported": 2, "inferred": 0, "unknown": 0}
 GENERIC = {"programming", "algorithms", "data-structures"}
 UMBRELLA_TOPICS = GENERIC | {"testing", "frontend", "backend", "sql", "browser-testing", "test-automation"}
+FRONTEND_SKILLS = {"frontend", "dom", "css", "react", "accessibility", "browser-testing", "api-mocking"}
+DATA_TOPICS = {"analytics", "data-pipelines", "data-validation", "data-modeling"}
 FORMAT_TAGS = {"sql": "sql", "system-design": "system-design", "debugging": "debugging"}
 
 
@@ -48,7 +50,23 @@ def rank(db, job, today):
     job_languages = set(job["languages"])
     coding_languages = job_languages - {"sql"}
     required_coding_languages = has["required"] & coding_languages
+    compatible_languages = required_coding_languages or coding_languages
+    # An explicit “or” in a required language clause makes the options one
+    # coverage target. Keep the individual matches visible in the output.
+    language_alternatives = []
+    for lang in sorted(required_coding_languages):
+        for excerpt in job["required"][lang]:
+            clause = excerpt.lower().partition(" for ")[0]
+            if " or " not in clause or " and " in clause:
+                continue
+            alternatives = {option for option in required_coding_languages if excerpt in job["required"][option]}
+            if len(alternatives) > 1 and alternatives not in language_alternatives:
+                language_alternatives.append(alternatives)
     core_languages = (has["required"] | has["mentioned"]) & job_languages
+    data_role = "sql" in has["required"] and bool(
+        {"data-pipelines", "data-validation", "analytics", "sql-window-functions"} & has["required"]
+    )
+    frontend_required = bool(FRONTEND_SKILLS & has["required"])
     format_tags = {FORMAT_TAGS[fmt] for fmt in stated_formats if fmt in FORMAT_TAGS}
     pool = candidates(db, set().union(*has.values(), format_tags))
     reports = associations_for(db, [item["id"] for item in pool])
@@ -56,11 +74,13 @@ def rank(db, job, today):
     ranked = []
     for item in pool:
         skills = tags(item)
+        if data_role and not frontend_required and skills & {"frontend", "browser-testing"}:
+            continue
         item_languages = set(item["languages"])
         language_fit = job_languages & item_languages
         actual_languages = item_languages - {"sql"}
         if item["language_scope"] == "specific":
-            if actual_languages and coding_languages and not actual_languages & coding_languages:
+            if actual_languages and compatible_languages and not actual_languages & compatible_languages:
                 continue
             if (item_languages == {"sql"} and coding_languages and "sql" not in job_languages
                     and "sql" not in format_tags and "sql" not in has["inferred_topics"]):
@@ -123,20 +143,31 @@ def rank(db, job, today):
         def order(item):
             primary = item["primary_topic"]
             repeats = primary_counts.get(primary, 0)
-            required = set(item["matches"]["required"]) - GENERIC
+            required = set(item["matches"]["required"])
             mentioned = set(item["matches"]["mentioned"]) - GENERIC - has["required"]
             new_required = min(3, len(required - covered_required))
             new_mentioned = min(2, len(mentioned - covered_mentioned))
             overlap = any(closely_related(item, other) for other in result)
             score = item["score"]
             language_coverage = any(need.intersection(item["languages"]) for need in needs)
-            adjustment = 9 * new_required + 2 * new_mentioned - 9 * repeats - 18 * overlap + 6 * language_coverage
+            data_fit_adjustment = 0
+            if data_role:
+                if primary in DATA_TOPICS or "sql" in item["languages"]:
+                    data_fit_adjustment = 6
+                elif primary not in required:
+                    data_fit_adjustment = -6
+            adjustment = (9 * new_required + 2 * new_mentioned - 9 * repeats - 18 * overlap
+                          + 6 * language_coverage + data_fit_adjustment)
             return (-score["relevance_tier"], -(score["role_strength"] + adjustment),
                     -score["company_evidence"], -score["tie_breakers"], item["id"])
 
         eligible = ranked
         if needs and 5 - len(result) <= len(needs):
             eligible = [item for item in ranked if any(need.intersection(item["languages"]) for need in needs)]
+        if len(result) >= 3:
+            covering = [item for item in eligible if set(item["matches"]["required"]) - covered_required]
+            if covering:
+                eligible = covering
         chosen = min(eligible, key=order)
         ranked.remove(chosen)
         primary = chosen["primary_topic"]
@@ -144,6 +175,9 @@ def rank(db, job, today):
         chosen["score"]["diversity_adjustment"] = -key[1] - chosen["score"]["role_strength"]
         primary_counts[primary] = primary_counts.get(primary, 0) + 1
         covered_required.update(chosen["matches"]["required"])
+        for alternatives in language_alternatives:
+            if covered_required & alternatives:
+                covered_required.update(alternatives)
         covered_mentioned.update(chosen["matches"]["mentioned"])
         needs = [need for need in needs if not need.intersection(chosen["languages"])]
         result.append(chosen)

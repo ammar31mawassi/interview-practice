@@ -44,6 +44,29 @@ class CatalogTest(unittest.TestCase):
     def seed(self, id):
         return json.loads(self.db.execute("SELECT data FROM question WHERE id=?", (id,)).fetchone()["data"])
 
+    def test_real_world_qualification_headings_keep_required_and_preferred_separate(self):
+        for heading in ("Must have qualifications", "Required skills & experience",
+                        "Knowledge and Experiences", "We’re excited about you because…"):
+            with self.subTest(heading=heading):
+                text = f"{heading}\nExperience with Java concurrency.\nNice to Haves\nFamiliarity with TypeScript."
+                result = cli.search(self.db, options(text=text, title="Backend Engineer"))
+                self.assertTrue({"java", "concurrency"} <= result["posting"]["required"].keys())
+                self.assertIn("typescript", result["posting"]["preferred"])
+                self.assertNotIn("typescript", result["posting"]["required"])
+                self.assertFalse(any(item["language_scope"] == "specific"
+                                     and item["languages"] == ["javascript", "typescript"]
+                                     for item in result["questions"]))
+
+    def test_sql_analysis_role_keeps_ui_exercises_out_of_shortlist(self):
+        text = ("Required skills & experience\nStrong data validation and performance tuning.\n"
+                "Proficiency in Python or TypeScript/JavaScript for automation, API integration, and data analysis.\n"
+                "Candidates will be assessed on advanced SQL, including common table expressions.")
+        result = cli.search(self.db, options(text=text, title="Data Analyst"))
+        self.assertTrue({"sql", "sql-ctes"} <= result["posting"]["required"].keys())
+        self.assertIn("sql", result["posting"]["interview_formats"])
+        self.assertTrue(any("sql-ctes" in item["topics"] for item in result["questions"]))
+        self.assertFalse(any({"frontend", "browser-testing"} & catalog.tags(item) for item in result["questions"]))
+
     def test_mixed_role_with_posting_excerpts_and_formats(self):
         result = cli.search(self.db, options(text=MIXED))
         job = result["posting"]

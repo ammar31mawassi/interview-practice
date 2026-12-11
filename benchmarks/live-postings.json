@@ -1,0 +1,17 @@
+[
+  {"id":"savant","url":"https://job-boards.greenhouse.io/savantbio/jobs/8162787","skills":["backend","python","sql","data-pipelines"]},
+  {"id":"valtech","url":"https://job-boards.greenhouse.io/valtech/jobs/5036466101","skills":["react","typescript","javascript","dom","css","apis","accessibility","performance","unit-testing","headless-cms"]},
+  {"id":"newsweek","url":"https://job-boards.greenhouse.io/newsweek/jobs/4731794006","skills":["react","typescript","javascript","dom","css","apis","accessibility","performance","testing"]},
+  {"id":"gridline","url":"https://jobs.lever.co/gridline/2d6c2c20-5232-4228-be80-9e112c10cb14","skills":["react","typescript","frontend"]},
+  {"id":"quo","url":"https://jobs.ashbyhq.com/quo/5fae1d50-08ca-45fa-8155-3c2b389db517/","skills":["typescript","test-automation","browser-testing","unit-testing","flaky-tests"]},
+  {"id":"sift","url":"https://jobs.ashbyhq.com/siftstack/7547d146-b268-4069-80b3-8879e4cd484f/","skills":["typescript","browser-testing","flaky-tests","performance","react","unit-testing","apis"]},
+  {"id":"ubiquiti","url":"https://job-boards.greenhouse.io/ubiquiti/jobs/4078002009","skills":["test-automation","python","linux","bash"]},
+  {"id":"cloudflare","url":"https://job-boards.greenhouse.io/cloudflare/jobs/8431131","skills":["sql","sql-window-functions","sql-ctes","data-validation","apis","performance","tableau"],"skill_alternatives":{"one-automation-language":["python","typescript","javascript"]},"formats":["sql"]},
+  {"id":"scalapay","url":"https://job-boards.greenhouse.io/scalapaysrl/jobs/5011578101","skills":["sql","sql-joins","sql-window-functions","python"]},
+  {"id":"baublebar","url":"https://job-boards.greenhouse.io/baublebar/jobs/8303479","skills":["sql","sql-joins","sql-aggregation","sql-window-functions","sql-ctes","data-modeling"]},
+  {"id":"hellbender","url":"https://job-boards.greenhouse.io/hellbenderinc/jobs/5224820008","skills":["embedded","linux","debugging","embedded-interfaces"],"skill_alternatives":{"c-or-c++":["c","c++"]}},
+  {"id":"authentic","url":"https://job-boards.greenhouse.io/authenticinsurance/jobs/4114318009","skills":["frontend","backend","data-structures","algorithms","system-design"]},
+  {"id":"infinni","url":"https://job-boards.greenhouse.io/infinniinnovationssa/jobs/5016227101","skills":["java","concurrency","distributed-systems","transactions","sql","data-modeling","caching","performance"]},
+  {"id":"capco","url":"https://job-boards.greenhouse.io/capco/jobs/8420056","skills":["test-automation","browser-testing","python","apis","data-validation","api-contract"]},
+  {"id":"doordash","url":"https://job-boards.greenhouse.io/doordashusa/jobs/8191134","skills":["caching","distributed-systems","concurrency","backend"],"skill_alternatives":{"one-backend-language":["go","java","kotlin"]}}
+]
